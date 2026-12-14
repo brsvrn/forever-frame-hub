@@ -43,5 +43,6 @@ limited to 100 MB per file. Database and Storage policies require a published in
 
 ## Deployment
 
-This repository is connected to Lovable. Keep pushed history linear and do not force-push,
-rebase, amend, or squash commits that Lovable has already synchronized.
+Production is deployed on Vercel from the `main` branch (memory-wedding.com). Pull requests
+get Vercel preview deployments; CI (`.github/workflows/ci.yml`) runs tests, typecheck,
+critical lint and build.
