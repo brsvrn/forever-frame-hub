@@ -1,7 +1,7 @@
-const { createClient } = require('@supabase/supabase-js');
+const { createClient } = require("@supabase/supabase-js");
 try {
-  createClient('"https://abc.supabase.co"', 'abc');
-  console.log('success');
+  createClient('"https://abc.supabase.co"', "abc");
+  console.log("success");
 } catch (e) {
-  console.error('Error:', e.message);
+  console.error("Error:", e.message);
 }

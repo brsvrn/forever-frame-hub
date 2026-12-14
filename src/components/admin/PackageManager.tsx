@@ -166,7 +166,9 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
                   ARŞİVLENDİ
                 </div>
               )}
-              <h3 className="text-xl text-foreground font-display mb-1">{getPackageDisplayName(pkg.name)}</h3>
+              <h3 className="text-xl text-foreground font-display mb-1">
+                {getPackageDisplayName(pkg.name)}
+              </h3>
               <div className="text-2xl text-foreground font-medium mb-4">{pkg.price} ₺</div>
 
               <div className="mb-4 text-sm text-muted-foreground">
@@ -247,7 +249,9 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm text-muted-foreground mb-1">Fotoğraf Limiti</label>
+                  <label className="block text-sm text-muted-foreground mb-1">
+                    Fotoğraf Limiti
+                  </label>
                   <input
                     type="number"
                     className="w-full bg-background border border-border rounded-lg px-4 py-2 text-foreground"
@@ -265,7 +269,9 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-muted-foreground mb-1">Saklama Süresi (Gün)</label>
+                  <label className="block text-sm text-muted-foreground mb-1">
+                    Saklama Süresi (Gün)
+                  </label>
                   <input
                     type="number"
                     className="w-full bg-background border border-border rounded-lg px-4 py-2 text-foreground"
@@ -276,7 +282,9 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
               </div>
 
               <div>
-                <label className="block text-sm text-muted-foreground mb-2">Özellikler (Features)</label>
+                <label className="block text-sm text-muted-foreground mb-2">
+                  Özellikler (Features)
+                </label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {Object.keys(features).length > 0
                     ? Object.keys(features).map((key) => (

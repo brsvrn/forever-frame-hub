@@ -147,7 +147,9 @@ export function AdminSupportTicketsManager({ adminEmail }: AdminSupportTicketsMa
                 </div>
                 <p className="text-xs text-muted-foreground line-clamp-2">{ticket.message}</p>
                 <div className="text-[11px] text-muted-foreground flex items-center gap-3 pt-1">
-                  <span>Gönderen: {ticket.name} ({ticket.email})</span>
+                  <span>
+                    Gönderen: {ticket.name} ({ticket.email})
+                  </span>
                   <span>•</span>
                   <span>{new Date(ticket.createdAt).toLocaleString("tr-TR")}</span>
                 </div>

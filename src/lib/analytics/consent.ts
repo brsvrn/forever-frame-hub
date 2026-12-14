@@ -43,7 +43,7 @@ export function saveConsent(consent: Omit<CookieConsent, "necessary" | "answered
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(fullConsent));
       document.cookie = `${CONSENT_STORAGE_KEY}=${encodeURIComponent(
-        JSON.stringify(fullConsent)
+        JSON.stringify(fullConsent),
       )}; expires=${new Date(Date.now() + 365 * 864e5).toUTCString()}; path=/; SameSite=Lax`;
     } catch (e) {
       console.warn("Failed to store consent", e);

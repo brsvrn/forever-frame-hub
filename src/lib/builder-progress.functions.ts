@@ -12,7 +12,7 @@ const saveProgressInput = progressInput.extend({
   currentStep: z.string().refine(isBuilderStepId, "Geçersiz adım."),
   completedSteps: z.array(z.string().refine(isBuilderStepId)).max(builderSteps.length),
   missingFields: z.array(z.string().max(120)).max(100),
-  draftPayload: z.record(z.unknown()),
+  draftPayload: z.record(z.string(), z.unknown()),
   progressPercent: z.number().int().min(0).max(100),
   expectedVersion: z.number().int().positive().optional(),
 });

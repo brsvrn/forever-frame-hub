@@ -44,7 +44,9 @@ export const Route = createFileRoute("/api/share-image/$slug")({
               .eq("is_published", true)
               .eq("is_paid", true)
               .is("deleted_at", null)
-              .or(`invitation_expires_at.is.null,invitation_expires_at.gt.${new Date().toISOString()}`)
+              .or(
+                `invitation_expires_at.is.null,invitation_expires_at.gt.${new Date().toISOString()}`,
+              )
               .maybeSingle();
 
             if (invitationError) throw invitationError;

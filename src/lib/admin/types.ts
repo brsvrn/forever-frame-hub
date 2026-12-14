@@ -90,7 +90,8 @@ export interface AdminOrderSummary {
   referrer?: string | null;
 }
 
-export type AccessCodeType = "owner" | "single_use" | "multi_use" | "time_limited" | "user_specific" | "timed";
+export type AccessCodeType =
+  "owner" | "single_use" | "multi_use" | "time_limited" | "user_specific" | "timed";
 
 export interface AdminAccessCode {
   id: string;
@@ -160,7 +161,12 @@ export interface AdminAuditLog {
 
 export interface AdminRetentionJob {
   id: string;
-  jobType: "close_qr_upload" | "retention_warning" | "delete_expired_media" | "expire_invitation" | "expire_codes";
+  jobType:
+    | "close_qr_upload"
+    | "retention_warning"
+    | "delete_expired_media"
+    | "expire_invitation"
+    | "expire_codes";
   invitationId?: string | null;
   invitationSlug?: string | null;
   status: "pending" | "processing" | "completed" | "failed";

@@ -75,7 +75,9 @@ export function summarizeRsvpQuestions(
     const matching = answers.filter((answer) => answer.question_id === question.id);
     const counts = new Map<string, number>();
     matching.forEach((answer) => {
-      answerLabels(answer.answer).forEach((label) => counts.set(label, (counts.get(label) || 0) + 1));
+      answerLabels(answer.answer).forEach((label) =>
+        counts.set(label, (counts.get(label) || 0) + 1),
+      );
     });
     return {
       questionId: question.id,

@@ -191,9 +191,7 @@ export function DashboardExperience({
       await load();
     } catch (error) {
       setLoadError(
-        error instanceof Error
-          ? error.message
-          : "Müzik ve ses ayarları şu anda yüklenemiyor.",
+        error instanceof Error ? error.message : "Müzik ve ses ayarları şu anda yüklenemiyor.",
       );
     } finally {
       setLoading(false);
@@ -323,7 +321,9 @@ export function DashboardExperience({
     return (
       <div className="grid min-h-64 place-items-center rounded-2xl border border-rose-200 bg-rose-50/70 p-6 text-center">
         <div className="max-w-md">
-          <h2 className="font-display text-xl text-foreground">Müzik ve ses ayarları yüklenemedi</h2>
+          <h2 className="font-display text-xl text-foreground">
+            Müzik ve ses ayarları yüklenemedi
+          </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Bağlantı veya sistem ayarları tamamlanmamış olabilir. Bilgileriniz kaybolmadı.
           </p>
@@ -393,7 +393,9 @@ export function DashboardExperience({
                 backgroundImage: sharePreviewImage ? `url(${sharePreviewImage})` : undefined,
               }}
             >
-              {sharePreviewImage && <div className="absolute inset-0 bg-black/15" aria-hidden="true" />}
+              {sharePreviewImage && (
+                <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
+              )}
               <p
                 className={`relative px-6 text-center font-display text-3xl sm:text-4xl ${
                   sharePreviewImage

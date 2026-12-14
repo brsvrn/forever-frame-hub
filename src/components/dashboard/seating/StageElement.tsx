@@ -10,7 +10,14 @@ interface StageElementProps {
   isLayoutMode: boolean;
 }
 
-export function StageElement({ id, x, y, rotation = 0, scale = 1, isLayoutMode }: StageElementProps) {
+export function StageElement({
+  id,
+  x,
+  y,
+  rotation = 0,
+  scale = 1,
+  isLayoutMode,
+}: StageElementProps) {
   const { attributes, listeners, setNodeRef, transform } = useDraggable({
     id: id,
     data: {
@@ -39,7 +46,9 @@ export function StageElement({ id, x, y, rotation = 0, scale = 1, isLayoutMode }
         transformOrigin: "center center",
       }}
       className={`flex h-24 w-64 items-center justify-center rounded-lg border-2 border-dashed border-primary bg-primary/5 shadow-sm transition-shadow ${
-        isLayoutMode ? "cursor-grab hover:border-solid hover:bg-primary/10 active:cursor-grabbing" : "cursor-default"
+        isLayoutMode
+          ? "cursor-grab hover:border-solid hover:bg-primary/10 active:cursor-grabbing"
+          : "cursor-default"
       }`}
       {...attributes}
       {...listeners}
