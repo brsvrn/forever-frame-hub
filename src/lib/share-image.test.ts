@@ -15,9 +15,7 @@ afterEach(() => {
 
 describe("share image utilities", () => {
   it("escapes user text before placing it in SVG", () => {
-    expect(escapeSvgText('<script a="1">&')).toBe(
-      "&lt;script a=&quot;1&quot;&gt;&amp;",
-    );
+    expect(escapeSvgText('<script a="1">&')).toBe("&lt;script a=&quot;1&quot;&gt;&amp;");
     expect(createShareOverlaySvg({ names: "A < B & C" }).toString()).not.toContain("A < B");
   });
 
@@ -38,9 +36,9 @@ describe("share image utilities", () => {
     expect(isAllowedShareImageUrl("http://127.0.0.1/admin", "https://memory-wedding.com")).toBe(
       false,
     );
-    expect(isAllowedShareImageUrl("https://example.org/image.jpg", "https://memory-wedding.com")).toBe(
-      false,
-    );
+    expect(
+      isAllowedShareImageUrl("https://example.org/image.jpg", "https://memory-wedding.com"),
+    ).toBe(false);
   });
 
   it("renders a valid 1200 by 630 PNG overlay", async () => {

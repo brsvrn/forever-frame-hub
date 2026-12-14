@@ -5,7 +5,8 @@ import { logAdminAction } from "./audit.api";
 export async function getRetentionJobs(): Promise<AdminRetentionJob[]> {
   const { data, error } = await supabase
     .from("retention_jobs")
-    .select(`
+    .select(
+      `
       id,
       job_type,
       invitation_id,
@@ -15,7 +16,8 @@ export async function getRetentionJobs(): Promise<AdminRetentionJob[]> {
       error_message,
       executed_at,
       created_at
-    `)
+    `,
+    )
     .order("created_at", { ascending: false })
     .limit(50);
 
@@ -25,14 +27,13 @@ export async function getRetentionJobs(): Promise<AdminRetentionJob[]> {
   }
 
   // Fetch invitation slugs
-  const invIds = Array.from(new Set((data || []).map((j) => j.invitation_id).filter((id): id is string => Boolean(id))));
-  let invSlugMap: Record<string, string> = {};
+  const invIds = Array.from(
+    new Set((data || []).map((j) => j.invitation_id).filter((id): id is string => Boolean(id))),
+  );
+  const invSlugMap: Record<string, string> = {};
 
   if (invIds.length > 0) {
-    const { data: invs } = await supabase
-      .from("invitations")
-      .select("id, slug")
-      .in("id", invIds);
+    const { data: invs } = await supabase.from("invitations").select("id, slug").in("id", invIds);
 
     (invs || []).forEach((i) => {
       invSlugMap[i.id] = i.slug;

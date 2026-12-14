@@ -34,10 +34,7 @@ export function InteractiveDemo() {
   };
 
   return (
-    <section
-      id="demo"
-      className="py-24 lg:py-32 bg-neutral-50  relative overflow-hidden border-t"
-    >
+    <section id="demo" className="py-24 lg:py-32 bg-neutral-50  relative overflow-hidden border-t">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
           <SlideUp>

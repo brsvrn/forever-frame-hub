@@ -30,9 +30,9 @@ describe("critical admin and payment boundaries", () => {
 
     expect(validatePayTRCallback(payload, key, salt)).toBe(true);
     expect(validatePayTRCallback({ ...payload, hash: `${payload.hash}x` }, key, salt)).toBe(false);
-    expect(validatePayTRCallback({ ...payload, hash: payload.hash.replace(/^./, "x") }, key, salt)).toBe(
-      false,
-    );
+    expect(
+      validatePayTRCallback({ ...payload, hash: payload.hash.replace(/^./, "x") }, key, salt),
+    ).toBe(false);
   });
 
   it("requires an administrator before every privileged service-role operation", () => {

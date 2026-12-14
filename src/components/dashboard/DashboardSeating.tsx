@@ -8,7 +8,15 @@ import { saveSeatingConfig } from "@/lib/seating.functions";
 import { generateUShapeLayout } from "@/lib/seating-layout";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 import {
   DndContext,
@@ -23,7 +31,12 @@ import {
   DragEndEvent,
   defaultDropAnimationSideEffects,
 } from "@dnd-kit/core";
-import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 
 import { DraggableGuest } from "./seating/DraggableGuest";
 import { DroppableTable, type TableData } from "./seating/DroppableTable";
@@ -46,9 +59,18 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
   // State
   const [tables, setTables] = useState<TableData[]>([]);
   const [assignments, setAssignments] = useState<Record<string, string | null>>({});
-  const [stage, setStage] = useState<StageData>({ id: "stage-1", x: 100, y: 100, rotation: 0, scale: 1 });
+  const [stage, setStage] = useState<StageData>({
+    id: "stage-1",
+    x: 100,
+    y: 100,
+    rotation: 0,
+    scale: 1,
+  });
   const [isLayoutMode, setIsLayoutMode] = useState(false);
-  const [selectedElement, setSelectedElement] = useState<{ id: string, type: "table" | "stage" } | null>(null);
+  const [selectedElement, setSelectedElement] = useState<{
+    id: string;
+    type: "table" | "stage";
+  } | null>(null);
 
   // Bulk Layout State
   const [bulkDialogOpen, setBulkDialogOpen] = useState(false);
@@ -64,7 +86,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
       .then((result) => {
         const comingGuests = (result.rsvps as RsvpRow[]).filter((r) => r.status === "yes");
         setRsvps(comingGuests);
-        
+
         // Parse existing seating config from admin_notes
         try {
           if (invitation.admin_notes) {
@@ -74,11 +96,11 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
               if (config.seating.stage) {
                 setStage(config.seating.stage);
               }
-              
+
               // Validate assignments: Ensure all IDs exist in current RSVPs
               const validAssignments: Record<string, string | null> = {};
               const existingAssignments = config.seating.assignments || {};
-              comingGuests.forEach(guest => {
+              comingGuests.forEach((guest) => {
                 validAssignments[guest.id] = existingAssignments[guest.id] || null;
               });
               setAssignments(validAssignments);
@@ -102,7 +124,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
 
   const initializeAssignments = (guests: RsvpRow[]) => {
     const initial: Record<string, string | null> = {};
-    guests.forEach(g => {
+    guests.forEach((g) => {
       initial[g.id] = null;
     });
     setAssignments(initial);
@@ -117,9 +139,9 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
           config: {
             tables,
             assignments,
-            stage
-          }
-        }
+            stage,
+          },
+        },
       });
 
       toast.success("Oturma planı başarıyla kaydedildi.");
@@ -132,20 +154,22 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
   };
 
   const handleBulkCreate = () => {
-    const confirmClear = confirm("Mevcut masalarınız ve misafir atamalarınız silinecek. Onaylıyor musunuz?");
+    const confirmClear = confirm(
+      "Mevcut masalarınız ve misafir atamalarınız silinecek. Onaylıyor musunuz?",
+    );
     if (!confirmClear) return;
-    
+
     const layout = generateUShapeLayout(bulkCount, bulkCapacity);
     setTables(layout.tables);
     setStage(layout.stage);
-    
+
     // Clear assignments
     const initial: Record<string, string | null> = {};
-    rsvps?.forEach(g => {
+    rsvps?.forEach((g) => {
       initial[g.id] = null;
     });
     setAssignments(initial);
-    
+
     setBulkDialogOpen(false);
     setIsLayoutMode(true);
     toast.success(`${bulkCount} adet masa U-Düzeninde başarıyla oluşturuldu.`);
@@ -154,44 +178,44 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
   const handleExportPDF = async () => {
     const canvasEl = document.getElementById("seating-canvas");
     if (!canvasEl) return;
-    
+
     toast.info("PDF hazırlanıyor, lütfen bekleyin...");
     try {
       // Büyütme katsayısı yüksek çözünürlük için
       const canvas = await html2canvas(canvasEl, { scale: 2, useCORS: true, logging: false });
       const imgData = canvas.toDataURL("image/jpeg", 1.0);
-      
+
       const pdf = new jsPDF({
         orientation: "landscape",
         unit: "mm",
-        format: "a4"
+        format: "a4",
       });
-      
+
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
-      
+
       // Calculate aspect ratio
       const imgProps = pdf.getImageProperties(imgData);
       const margin = 10;
       const renderWidth = pdfWidth - margin * 2;
       const renderHeight = (imgProps.height * renderWidth) / imgProps.width;
-      
+
       let finalHeight = renderHeight;
       let finalWidth = renderWidth;
       let xOffset = margin;
-      let yOffset = margin;
+      const yOffset = margin;
 
       // Fit inside page
-      if (renderHeight > (pdfHeight - margin * 2)) {
+      if (renderHeight > pdfHeight - margin * 2) {
         finalHeight = pdfHeight - margin * 2;
         finalWidth = (imgProps.width * finalHeight) / imgProps.height;
         xOffset = (pdfWidth - finalWidth) / 2;
       }
-      
+
       pdf.text("Salon Oturma Plani", pdfWidth / 2, margin + 2, { align: "center" });
       pdf.addImage(imgData, "JPEG", xOffset, yOffset + 5, finalWidth, finalHeight - 5);
       pdf.save("oturma-plani.pdf");
-      
+
       toast.success("PDF başarıyla indirildi.");
     } catch (e) {
       console.error("PDF Export error:", e);
@@ -202,28 +226,28 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
   // Drag and Drop Logic
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
   const handleDragStart = (event: DragStartEvent) => {
     const { active } = event;
     const id = active.id as string;
-    const guest = rsvps?.find(g => g.id === id);
+    const guest = rsvps?.find((g) => g.id === id);
     if (guest) setActiveGuest(guest);
   };
 
   const handleDragOver = (event: DragOverEvent) => {
     const { active, over } = event;
     if (!over) return;
-    
+
     // Find containers
     const activeId = active.id as string;
     const overId = over.id as string;
-    
+
     // If dropping over a table directly or over a guest inside a table
     const overType = over.data.current?.type;
     let targetTableId: string | null = null;
-    
+
     if (overType === "Table") {
       targetTableId = overId;
     } else if (overType === "Guest") {
@@ -233,7 +257,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
     }
 
     if (targetTableId !== undefined) {
-      setAssignments(prev => {
+      setAssignments((prev) => {
         if (prev[activeId] === targetTableId) return prev;
         return { ...prev, [activeId]: targetTableId };
       });
@@ -258,7 +282,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
               };
             }
             return t;
-          })
+          }),
         );
       }
     } else if (type === "Stage") {
@@ -274,21 +298,23 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
     if (!selectedElement) return;
 
     if (selectedElement.type === "table") {
-      setTables(prev => prev.map(t => {
-        if (t.id !== selectedElement.id) return t;
-        const currentRot = t.rotation || 0;
-        const currentScale = t.scale || 1;
-        
-        if (action === "rotate") return { ...t, rotation: (currentRot + 45) % 360 };
-        if (action === "zoomIn") return { ...t, scale: Math.min(3, currentScale + 0.1) };
-        if (action === "zoomOut") return { ...t, scale: Math.max(0.5, currentScale - 0.1) };
-        return t;
-      }));
+      setTables((prev) =>
+        prev.map((t) => {
+          if (t.id !== selectedElement.id) return t;
+          const currentRot = t.rotation || 0;
+          const currentScale = t.scale || 1;
+
+          if (action === "rotate") return { ...t, rotation: (currentRot + 45) % 360 };
+          if (action === "zoomIn") return { ...t, scale: Math.min(3, currentScale + 0.1) };
+          if (action === "zoomOut") return { ...t, scale: Math.max(0.5, currentScale - 0.1) };
+          return t;
+        }),
+      );
     } else if (selectedElement.type === "stage") {
-      setStage(prev => {
+      setStage((prev) => {
         const currentRot = prev.rotation || 0;
         const currentScale = prev.scale || 1;
-        
+
         if (action === "rotate") return { ...prev, rotation: (currentRot + 45) % 360 };
         if (action === "zoomIn") return { ...prev, scale: Math.min(3, currentScale + 0.1) };
         if (action === "zoomOut") return { ...prev, scale: Math.max(0.5, currentScale - 0.1) };
@@ -299,11 +325,11 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
 
   // Derived state
   const unassignedGuests = useMemo(() => {
-    return rsvps?.filter(g => !assignments[g.id]) || [];
+    return rsvps?.filter((g) => !assignments[g.id]) || [];
   }, [rsvps, assignments]);
 
   const getTableGuests = (tableId: string) => {
-    return rsvps?.filter(g => assignments[g.id] === tableId) || [];
+    return rsvps?.filter((g) => assignments[g.id] === tableId) || [];
   };
 
   if (loading) {
@@ -331,7 +357,9 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                 setSelectedElement(null);
               }}
               className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-                !isLayoutMode ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
+                !isLayoutMode
+                  ? "bg-background shadow-sm text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Yerleştirme
@@ -339,13 +367,15 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
             <button
               onClick={() => setIsLayoutMode(true)}
               className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-                isLayoutMode ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
+                isLayoutMode
+                  ? "bg-background shadow-sm text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Kroki Düzeni
             </button>
           </div>
-          
+
           <button
             onClick={() => {
               const newTable: TableData = {
@@ -354,7 +384,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                 capacity: 10,
                 x: 100,
                 y: 100,
-                shape: "round"
+                shape: "round",
               };
               setTables([...tables, newTable]);
               setIsLayoutMode(true); // Switch to layout mode automatically to place it
@@ -364,7 +394,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
             <Plus className="h-4 w-4" />
             Masa Ekle
           </button>
-          
+
           <button
             onClick={() => setBulkDialogOpen(true)}
             className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/80"
@@ -412,7 +442,7 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                 Yerleştirilmeyen {unassignedGuests.length} kayıt
               </p>
             </div>
-            
+
             <DroppableTable
               table={{ id: "unassigned-pool", name: "Bekleyenler", capacity: 999 }}
               guests={unassignedGuests}
@@ -420,7 +450,9 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
           </div>
 
           {/* Tables Grid / Canvas */}
-          <div className={`lg:col-span-3 ${isLayoutMode ? "relative bg-accent/5 overflow-hidden rounded-2xl border border-border" : "overflow-y-auto"}`}>
+          <div
+            className={`lg:col-span-3 ${isLayoutMode ? "relative bg-accent/5 overflow-hidden rounded-2xl border border-border" : "overflow-y-auto"}`}
+          >
             {tables.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-border p-12 text-center">
                 <Users className="h-12 w-12 text-muted-foreground/30 mb-4" />
@@ -430,7 +462,16 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                 </p>
                 <button
                   onClick={() => {
-                    setTables([{ id: `table-${Date.now()}`, name: "Masa 1", capacity: 10, x: 100, y: 100, shape: "round" }]);
+                    setTables([
+                      {
+                        id: `table-${Date.now()}`,
+                        name: "Masa 1",
+                        capacity: 10,
+                        x: 100,
+                        y: 100,
+                        shape: "round",
+                      },
+                    ]);
                     setIsLayoutMode(true);
                   }}
                   className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent/80"
@@ -439,41 +480,84 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                 </button>
               </div>
             ) : (
-              <div id="seating-canvas" className={isLayoutMode ? "absolute inset-0 min-h-[800px] min-w-[800px]" : "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pb-12"}>
-                
+              <div
+                id="seating-canvas"
+                className={
+                  isLayoutMode
+                    ? "absolute inset-0 min-h-[800px] min-w-[800px]"
+                    : "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pb-12"
+                }
+              >
                 {isLayoutMode && selectedElement && (
                   <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-background/95 backdrop-blur shadow-lg border border-border rounded-full px-4 py-2">
                     <span className="text-sm font-medium mr-2 text-foreground">
-                      {selectedElement.type === "stage" ? "Sahne" : tables.find(t => t.id === selectedElement.id)?.name}
+                      {selectedElement.type === "stage"
+                        ? "Sahne"
+                        : tables.find((t) => t.id === selectedElement.id)?.name}
                     </span>
-                    <button onClick={() => handleUpdateElement("zoomOut")} className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground" title="Küçült">
+                    <button
+                      onClick={() => handleUpdateElement("zoomOut")}
+                      className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground"
+                      title="Küçült"
+                    >
                       <ZoomOut className="h-4 w-4" />
                     </button>
-                    <button onClick={() => handleUpdateElement("zoomIn")} className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground" title="Büyüt">
+                    <button
+                      onClick={() => handleUpdateElement("zoomIn")}
+                      className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground"
+                      title="Büyüt"
+                    >
                       <ZoomIn className="h-4 w-4" />
                     </button>
                     <div className="w-px h-4 bg-border mx-1"></div>
-                    <button onClick={() => handleUpdateElement("rotate")} className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground" title="Döndür">
+                    <button
+                      onClick={() => handleUpdateElement("rotate")}
+                      className="p-1.5 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground"
+                      title="Döndür"
+                    >
                       <RotateCw className="h-4 w-4" />
                     </button>
                     <div className="w-px h-4 bg-border mx-1"></div>
-                    <button onClick={() => setSelectedElement(null)} className="p-1.5 hover:bg-rose/10 rounded-full transition-colors text-muted-foreground hover:text-rose" title="Kapat">
+                    <button
+                      onClick={() => setSelectedElement(null)}
+                      className="p-1.5 hover:bg-rose/10 rounded-full transition-colors text-muted-foreground hover:text-rose"
+                      title="Kapat"
+                    >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
                 )}
 
-                <div 
-                  onClick={() => isLayoutMode && setSelectedElement({ id: stage.id, type: "stage" })}
-                  className={isLayoutMode && selectedElement?.id === stage.id ? "ring-2 ring-gold rounded-lg ring-offset-4 ring-offset-background/50 relative z-40 transition-all duration-200" : ""}
+                <div
+                  onClick={() =>
+                    isLayoutMode && setSelectedElement({ id: stage.id, type: "stage" })
+                  }
+                  className={
+                    isLayoutMode && selectedElement?.id === stage.id
+                      ? "ring-2 ring-gold rounded-lg ring-offset-4 ring-offset-background/50 relative z-40 transition-all duration-200"
+                      : ""
+                  }
                 >
-                  <StageElement id={stage.id} x={stage.x} y={stage.y} rotation={stage.rotation} scale={stage.scale} isLayoutMode={isLayoutMode} />
+                  <StageElement
+                    id={stage.id}
+                    x={stage.x}
+                    y={stage.y}
+                    rotation={stage.rotation}
+                    scale={stage.scale}
+                    isLayoutMode={isLayoutMode}
+                  />
                 </div>
-                
-                {tables.map(table => (
-                  <div 
-                    key={table.id} 
-                    className={isLayoutMode ? (selectedElement?.id === table.id ? "ring-2 ring-gold rounded-2xl ring-offset-4 ring-offset-background/50 relative z-40 transition-all duration-200" : "") : "h-[400px]"}
+
+                {tables.map((table) => (
+                  <div
+                    key={table.id}
+                    className={
+                      isLayoutMode
+                        ? selectedElement?.id === table.id
+                          ? "ring-2 ring-gold rounded-2xl ring-offset-4 ring-offset-background/50 relative z-40 transition-all duration-200"
+                          : ""
+                        : "h-[400px]"
+                    }
                     onClick={(e) => {
                       if (isLayoutMode) {
                         e.stopPropagation();
@@ -485,15 +569,25 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
                       table={table}
                       guests={getTableGuests(table.id)}
                       isLayoutMode={isLayoutMode}
-                      onUpdateName={(id, name) => setTables(tables.map(t => t.id === id ? { ...t, name } : t))}
-                      onUpdateCapacity={(id, capacity) => setTables(tables.map(t => t.id === id ? { ...t, capacity } : t))}
-                      onUpdateShape={(id, shape) => setTables(tables.map(t => t.id === id ? { ...t, shape } : t))}
+                      onUpdateName={(id, name) =>
+                        setTables(tables.map((t) => (t.id === id ? { ...t, name } : t)))
+                      }
+                      onUpdateCapacity={(id, capacity) =>
+                        setTables(tables.map((t) => (t.id === id ? { ...t, capacity } : t)))
+                      }
+                      onUpdateShape={(id, shape) =>
+                        setTables(tables.map((t) => (t.id === id ? { ...t, shape } : t)))
+                      }
                       onDelete={(id) => {
-                        if (confirm("Bu masayı silmek istediğinize emin misiniz? Masadaki misafirler bekleyenlere dönecektir.")) {
-                          setTables(tables.filter(t => t.id !== id));
-                          setAssignments(prev => {
+                        if (
+                          confirm(
+                            "Bu masayı silmek istediğinize emin misiniz? Masadaki misafirler bekleyenlere dönecektir.",
+                          )
+                        ) {
+                          setTables(tables.filter((t) => t.id !== id));
+                          setAssignments((prev) => {
                             const next = { ...prev };
-                            Object.keys(next).forEach(guestId => {
+                            Object.keys(next).forEach((guestId) => {
                               if (next[guestId] === id) next[guestId] = null;
                             });
                             return next;
@@ -508,36 +602,44 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
           </div>
         </div>
 
-        <DragOverlay dropAnimation={{ sideEffects: defaultDropAnimationSideEffects({ styles: { active: { opacity: "0.5" } } }) }}>
+        <DragOverlay
+          dropAnimation={{
+            sideEffects: defaultDropAnimationSideEffects({
+              styles: { active: { opacity: "0.5" } },
+            }),
+          }}
+        >
           {activeGuest ? <DraggableGuest guest={activeGuest} isOverlay /> : null}
         </DragOverlay>
       </DndContext>
-      
+
       <Dialog open={bulkDialogOpen} onOpenChange={setBulkDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Toplu Masa Oluştur (U-Düzeni)</DialogTitle>
             <DialogDescription>
-              Belirttiğiniz sayıda masa, sahnenin etrafında dans pisti boşluğu bırakacak şekilde U formatında otomatik olarak dizilir. 
-              <br/><br/>
+              Belirttiğiniz sayıda masa, sahnenin etrafında dans pisti boşluğu bırakacak şekilde U
+              formatında otomatik olarak dizilir.
+              <br />
+              <br />
               <strong>Dikkat:</strong> Mevcut tüm masalarınız ve misafir atamalarınız silinecektir!
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-4 py-4">
             <div className="flex flex-col gap-2">
               <label className="text-sm font-medium">Masa Sayısı</label>
-              <input 
-                type="number" 
-                value={bulkCount} 
+              <input
+                type="number"
+                value={bulkCount}
                 onChange={(e) => setBulkCount(Number(e.target.value))}
                 className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               />
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-sm font-medium">Masaların Kapasitesi (Kişi)</label>
-              <input 
-                type="number" 
-                value={bulkCapacity} 
+              <input
+                type="number"
+                value={bulkCapacity}
                 onChange={(e) => setBulkCapacity(Number(e.target.value))}
                 className="flex h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               />
@@ -545,12 +647,15 @@ export function DashboardSeating({ invitation }: { invitation: InvitationRow }) 
           </div>
           <DialogFooter className="sm:justify-end">
             <DialogClose asChild>
-              <button type="button" className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+              <button
+                type="button"
+                className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+              >
                 İptal
               </button>
             </DialogClose>
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={handleBulkCreate}
               className="inline-flex h-10 items-center justify-center rounded-md bg-gold px-4 py-2 text-sm font-medium text-black ring-offset-background transition-colors hover:bg-gold/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
             >

@@ -82,7 +82,8 @@ export async function processPaymentEventOutbox(limit = 20) {
         .update({
           status: "failed",
           available_at: availableAt,
-          last_error: eventError instanceof Error ? eventError.message.slice(0, 1_000) : "Unknown error",
+          last_error:
+            eventError instanceof Error ? eventError.message.slice(0, 1_000) : "Unknown error",
           updated_at: new Date().toISOString(),
         })
         .eq("id", event.id)

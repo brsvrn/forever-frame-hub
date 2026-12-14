@@ -89,7 +89,10 @@ export default {
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response, request), request);
+      return withSecurityHeaders(
+        await normalizeCatastrophicSsrResponse(response, request),
+        request,
+      );
     } catch (error) {
       console.error(error);
       await safelyRecordServerError(error, "server_fetch", new URL(request.url).pathname);

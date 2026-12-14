@@ -70,13 +70,15 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
     setSelectedEvent(event);
     setAdminNotes(event.adminNotes || "");
     setCustomQrCloseDate(
-      event.qrClosingAt ? new Date(event.qrClosingAt).toISOString().slice(0, 16) : ""
+      event.qrClosingAt ? new Date(event.qrClosingAt).toISOString().slice(0, 16) : "",
     );
     setCustomRetentionDate(
-      event.retentionExpiresAt ? new Date(event.retentionExpiresAt).toISOString().slice(0, 16) : ""
+      event.retentionExpiresAt ? new Date(event.retentionExpiresAt).toISOString().slice(0, 16) : "",
     );
     setCustomInvitationExpireDate(
-      event.invitationExpiresAt ? new Date(event.invitationExpiresAt).toISOString().slice(0, 16) : ""
+      event.invitationExpiresAt
+        ? new Date(event.invitationExpiresAt).toISOString().slice(0, 16)
+        : "",
     );
   };
 
@@ -86,7 +88,9 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
     try {
       await updateEventLifecycleDates(adminEmail, selectedEvent.id, {
         qrClosingAt: customQrCloseDate ? new Date(customQrCloseDate).toISOString() : null,
-        retentionExpiresAt: customRetentionDate ? new Date(customRetentionDate).toISOString() : null,
+        retentionExpiresAt: customRetentionDate
+          ? new Date(customRetentionDate).toISOString()
+          : null,
         invitationExpiresAt: customInvitationExpireDate
           ? new Date(customInvitationExpireDate).toISOString()
           : null,
@@ -174,7 +178,8 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
         <div>
           <h2 className="text-2xl font-display font-bold text-foreground">Etkinlik Yönetimi</h2>
           <p className="text-sm text-muted-foreground">
-            Platformdaki tüm davetiyeleri, yayın durumlarını, QR yükleme sürelerini ve saklama tarihlerini yönetin.
+            Platformdaki tüm davetiyeleri, yayın durumlarını, QR yükleme sürelerini ve saklama
+            tarihlerini yönetin.
           </p>
         </div>
       </div>
@@ -387,11 +392,15 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
               <div className="grid grid-cols-3 gap-2 text-xs pt-1">
                 <div className="bg-card p-2.5 rounded-xl border border-border/50 text-center">
                   <span className="text-muted-foreground block">Fotoğraf</span>
-                  <span className="font-bold text-foreground text-sm">{selectedEvent.photoCount}</span>
+                  <span className="font-bold text-foreground text-sm">
+                    {selectedEvent.photoCount}
+                  </span>
                 </div>
                 <div className="bg-card p-2.5 rounded-xl border border-border/50 text-center">
                   <span className="text-muted-foreground block">Video</span>
-                  <span className="font-bold text-foreground text-sm">{selectedEvent.videoCount}</span>
+                  <span className="font-bold text-foreground text-sm">
+                    {selectedEvent.videoCount}
+                  </span>
                 </div>
                 <div className="bg-card p-2.5 rounded-xl border border-border/50 text-center">
                   <span className="text-muted-foreground block">Depolama</span>
@@ -412,7 +421,9 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
               {/* QR Upload Closing Date */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-foreground">QR Fotoğraf Yükleme Kapanış Tarihi:</span>
+                  <span className="font-medium text-foreground">
+                    QR Fotoğraf Yükleme Kapanış Tarihi:
+                  </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
@@ -454,7 +465,9 @@ export function AdminEventsManager({ adminEmail }: AdminEventsManagerProps) {
               {/* Invitation Expiration Date */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-foreground">Davetiye Sayfası Yayından Kalkış Tarihi:</span>
+                  <span className="font-medium text-foreground">
+                    Davetiye Sayfası Yayından Kalkış Tarihi:
+                  </span>
                   <button
                     type="button"
                     onClick={() => handleQuickExtendInvitation(1)}

@@ -53,11 +53,24 @@ export function VoiceGreeting({
 
   return (
     <section className="relative flex min-h-[55dvh] snap-start items-center justify-center px-5 py-20 font-sans">
-      <div className={`w-full max-w-xl rounded-[2rem] p-7 text-center shadow-2xl sm:p-10 font-sans ${theme.styles.cards.wrapper}`}>
-        <Volume2 className={`mx-auto size-6 ${theme.styles.icons.color || "opacity-70"}`} aria-hidden="true" />
-        <h2 className={`mt-4 font-sans font-bold text-2xl sm:text-3xl tracking-tight ${theme.styles.textColor || "text-white"}`}>{title || "Size özel bir mesajımız var"}</h2>
+      <div
+        className={`w-full max-w-xl rounded-[2rem] p-7 text-center shadow-2xl sm:p-10 font-sans ${theme.styles.cards.wrapper}`}
+      >
+        <Volume2
+          className={`mx-auto size-6 ${theme.styles.icons.color || "opacity-70"}`}
+          aria-hidden="true"
+        />
+        <h2
+          className={`mt-4 font-sans font-bold text-2xl sm:text-3xl tracking-tight ${theme.styles.textColor || "text-white"}`}
+        >
+          {title || "Size özel bir mesajımız var"}
+        </h2>
         {description ? (
-          <p className={`mx-auto mt-3 max-w-md font-sans text-sm font-medium leading-relaxed ${theme.styles.mutedTextColor || "text-white/75"}`}>{description}</p>
+          <p
+            className={`mx-auto mt-3 max-w-md font-sans text-sm font-medium leading-relaxed ${theme.styles.mutedTextColor || "text-white/75"}`}
+          >
+            {description}
+          </p>
         ) : null}
         <audio
           ref={audioRef}
@@ -78,9 +91,15 @@ export function VoiceGreeting({
           {playing ? "Duraklat" : "Sesli mesajı dinle"}
         </button>
         {alternativeText ? (
-          <details className={`mt-5 text-left text-sm font-sans ${theme.styles.mutedTextColor || "text-white/70"}`}>
-            <summary className="cursor-pointer text-center font-sans font-semibold">Yazılı metni göster</summary>
-            <p className="mt-3 whitespace-pre-line font-sans font-medium leading-relaxed">{alternativeText}</p>
+          <details
+            className={`mt-5 text-left text-sm font-sans ${theme.styles.mutedTextColor || "text-white/70"}`}
+          >
+            <summary className="cursor-pointer text-center font-sans font-semibold">
+              Yazılı metni göster
+            </summary>
+            <p className="mt-3 whitespace-pre-line font-sans font-medium leading-relaxed">
+              {alternativeText}
+            </p>
           </details>
         ) : null}
       </div>

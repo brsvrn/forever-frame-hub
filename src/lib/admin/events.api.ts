@@ -8,10 +8,7 @@ export async function getAdminEvents(options?: {
   searchQuery?: string;
 }): Promise<AdminEventSummary[]> {
   try {
-    let query = supabase
-      .from("invitations")
-      .select("*")
-      .order("created_at", { ascending: false });
+    let query = supabase.from("invitations").select("*").order("created_at", { ascending: false });
 
     if (options?.filterStatus === "deleted") {
       query = query.not("deleted_at", "is", null);
@@ -37,7 +34,7 @@ export async function getAdminEvents(options?: {
 
     // Fetch user profiles map safely
     const userIds = Array.from(new Set((rows || []).map((r: any) => r.user_id).filter(Boolean)));
-    let userMap: Record<string, { email?: string; full_name?: string }> = {};
+    const userMap: Record<string, { email?: string; full_name?: string }> = {};
 
     if (userIds.length > 0) {
       try {
@@ -137,7 +134,7 @@ export async function getAdminEvents(options?: {
           e.partnerTwo.toLowerCase().includes(q) ||
           e.venue.toLowerCase().includes(q) ||
           e.city.toLowerCase().includes(q) ||
-          (e.userName && e.userName.toLowerCase().includes(q))
+          (e.userName && e.userName.toLowerCase().includes(q)),
       );
     }
 
@@ -158,15 +155,17 @@ export async function updateEventLifecycleDates(
     adminNotes?: string | null;
     isPaid?: boolean;
     isPublished?: boolean;
-  }
+  },
 ) {
   const payload: any = {
     updated_at: new Date().toISOString(),
   };
 
   if (updates.qrClosingAt !== undefined) payload.qr_closing_at = updates.qrClosingAt;
-  if (updates.retentionExpiresAt !== undefined) payload.retention_expires_at = updates.retentionExpiresAt;
-  if (updates.invitationExpiresAt !== undefined) payload.invitation_expires_at = updates.invitationExpiresAt;
+  if (updates.retentionExpiresAt !== undefined)
+    payload.retention_expires_at = updates.retentionExpiresAt;
+  if (updates.invitationExpiresAt !== undefined)
+    payload.invitation_expires_at = updates.invitationExpiresAt;
   if (updates.adminNotes !== undefined) payload.admin_notes = updates.adminNotes;
   if (updates.isPaid !== undefined) payload.is_paid = updates.isPaid;
   if (updates.isPublished !== undefined) payload.is_published = updates.isPublished;

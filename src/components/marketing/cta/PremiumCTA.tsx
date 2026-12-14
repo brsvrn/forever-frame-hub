@@ -24,8 +24,7 @@ export function PremiumCTA() {
 
         <SlideUp delay={0.2}>
           <p className="text-lg md:text-xl text-muted-foreground font-light mb-12 max-w-2xl mx-auto leading-relaxed">
-            Hemen temanızı seçin ve misafirlerinizi bu benzersiz deneyime davet
-            edin.
+            Hemen temanızı seçin ve misafirlerinizi bu benzersiz deneyime davet edin.
           </p>
         </SlideUp>
 

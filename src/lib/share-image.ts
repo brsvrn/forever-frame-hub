@@ -44,7 +44,7 @@ function configuredAssetHosts() {
 export function isAllowedShareImageUrl(rawUrl: string, requestOrigin: string) {
   try {
     const url = new URL(rawUrl, requestOrigin);
-    if (!['http:', 'https:'].includes(url.protocol)) return false;
+    if (!["http:", "https:"].includes(url.protocol)) return false;
     if (url.username || url.password) return false;
     if (PRIVATE_HOST_PATTERNS.some((pattern) => pattern.test(url.hostname))) return false;
 
@@ -84,4 +84,3 @@ export function createShareOverlaySvg(input: {
     </svg>
   `);
 }
-

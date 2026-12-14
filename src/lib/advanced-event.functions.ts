@@ -101,9 +101,8 @@ export const getAdvancedEventSettings = createServerFn({ method: "GET" })
     await requireEventPermission(request, data.invitationId, "view_event");
     const { getServiceSupabase } = await import("./supabase-admin");
     const admin = getServiceSupabase();
-    const { ensureAdvancedEventSettings, ensureCoreEventSettings } = await import(
-      "./event-settings.server"
-    );
+    const { ensureAdvancedEventSettings, ensureCoreEventSettings } =
+      await import("./event-settings.server");
     await Promise.all([
       ensureCoreEventSettings(admin, data.invitationId),
       ensureAdvancedEventSettings(admin, data.invitationId),
@@ -268,9 +267,8 @@ export const saveAdvancedEventSection = createServerFn({ method: "POST" })
     });
     const { getServiceSupabase } = await import("./supabase-admin");
     const admin = getServiceSupabase();
-    const { ensureAdvancedEventSettings, ensureCoreEventSettings } = await import(
-      "./event-settings.server"
-    );
+    const { ensureAdvancedEventSettings, ensureCoreEventSettings } =
+      await import("./event-settings.server");
     await Promise.all([
       ensureCoreEventSettings(admin, data.invitationId),
       ensureAdvancedEventSettings(admin, data.invitationId),

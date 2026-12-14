@@ -134,13 +134,16 @@ export function PremiumAudioPlayer({
         try {
           if (muted) {
             if (typeof ytPlayerRef.current.mute === "function") ytPlayerRef.current.mute();
-            if (typeof ytPlayerRef.current.setVolume === "function") ytPlayerRef.current.setVolume(0);
+            if (typeof ytPlayerRef.current.setVolume === "function")
+              ytPlayerRef.current.setVolume(0);
           } else {
             if (typeof ytPlayerRef.current.unMute === "function") ytPlayerRef.current.unMute();
             if (typeof ytPlayerRef.current.setVolume === "function")
               ytPlayerRef.current.setVolume(Math.round(vol * 100) || 65);
           }
-        } catch {}
+        } catch {
+          // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+        }
       }
 
       if (audioRef.current) {
@@ -179,7 +182,9 @@ export function PremiumAudioPlayer({
         if (ytPlayerRef.current) {
           try {
             ytPlayerRef.current.destroy();
-          } catch {}
+          } catch {
+            // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+          }
           ytPlayerRef.current = null;
         }
 
@@ -210,7 +215,9 @@ export function PremiumAudioPlayer({
                   event.target.playVideo();
                   isPlayingRef.current = true;
                   setIsPlaying(true);
-                } catch {}
+                } catch {
+                  // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+                }
               }
             },
             onStateChange: (event: any) => {
@@ -226,7 +233,9 @@ export function PremiumAudioPlayer({
                 if (!userExplicitMutedRef.current) {
                   try {
                     event.target.playVideo();
-                  } catch {}
+                  } catch {
+                    // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+                  }
                 }
               }
             },
@@ -249,7 +258,9 @@ export function PremiumAudioPlayer({
       if (ytPlayerRef.current) {
         try {
           ytPlayerRef.current.destroy();
-        } catch {}
+        } catch {
+          // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+        }
         ytPlayerRef.current = null;
       }
     };
@@ -269,7 +280,9 @@ export function PremiumAudioPlayer({
       try {
         audioRef.current.pause();
         audioRef.current.muted = true;
-      } catch {}
+      } catch {
+        // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+      }
     }
 
     // 2. YouTube player API
@@ -278,7 +291,9 @@ export function PremiumAudioPlayer({
         if (typeof ytPlayerRef.current.pauseVideo === "function") ytPlayerRef.current.pauseVideo();
         if (typeof ytPlayerRef.current.mute === "function") ytPlayerRef.current.mute();
         if (typeof ytPlayerRef.current.setVolume === "function") ytPlayerRef.current.setVolume(0);
-      } catch {}
+      } catch {
+        // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+      }
     }
 
     // 3. Post direct pause / mute commands to any iframes in DOM
@@ -286,20 +301,31 @@ export function PremiumAudioPlayer({
       const iframes = document.querySelectorAll<HTMLIFrameElement>("iframe");
       iframes.forEach((iframe) => {
         try {
-          iframe.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
+          iframe.contentWindow?.postMessage(
+            '{"event":"command","func":"pauseVideo","args":""}',
+            "*",
+          );
           iframe.contentWindow?.postMessage('{"event":"command","func":"mute","args":""}', "*");
-        } catch {}
+        } catch {
+          // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+        }
       });
-    } catch {}
+    } catch {
+      // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+    }
 
     // 4. Pause any stray audio elements
     try {
       document.querySelectorAll("audio").forEach((el) => {
         try {
           el.pause();
-        } catch {}
+        } catch {
+          // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+        }
       });
-    } catch {}
+    } catch {
+      // Browser media APIs may reject (autoplay policy, detached element); playback is best-effort.
+    }
   }, []);
 
   /** Core Play Engine: Starts audio playback reliably across direct audio & YouTube */
@@ -316,10 +342,16 @@ export function PremiumAudioPlayer({
 
       // 1. YouTube playback
       if (activeVideoId) {
-        if (ytPlayerRef.current && ytReadyRef.current && typeof ytPlayerRef.current.playVideo === "function") {
+        if (
+          ytPlayerRef.current &&
+          ytReadyRef.current &&
+          typeof ytPlayerRef.current.playVideo === "function"
+        ) {
           try {
             ytPlayerRef.current.unMute();
-            ytPlayerRef.current.setVolume(Math.round(getTargetVolume(isMutedRef.current) * 100) || 65);
+            ytPlayerRef.current.setVolume(
+              Math.round(getTargetVolume(isMutedRef.current) * 100) || 65,
+            );
             ytPlayerRef.current.playVideo();
             isPlayingRef.current = true;
             setIsPlaying(true);

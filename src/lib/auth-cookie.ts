@@ -8,7 +8,10 @@ export function syncServerAccessTokenCookie(session: Session | null) {
     document.cookie = `${SERVER_ACCESS_TOKEN_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
     return;
   }
-  const maxAge = Math.max(60, (session.expires_at ?? Math.floor(Date.now() / 1000) + 3600) - Math.floor(Date.now() / 1000));
+  const maxAge = Math.max(
+    60,
+    (session.expires_at ?? Math.floor(Date.now() / 1000) + 3600) - Math.floor(Date.now() / 1000),
+  );
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${SERVER_ACCESS_TOKEN_COOKIE}=${encodeURIComponent(session.access_token)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
 }

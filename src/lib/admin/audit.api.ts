@@ -6,7 +6,7 @@ export async function logAdminAction(
   action: string,
   targetType: string,
   targetId: string,
-  details: Record<string, any> = {}
+  details: Record<string, any> = {},
 ) {
   try {
     const { data: userData } = await supabase.auth.getUser();

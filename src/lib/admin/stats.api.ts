@@ -17,9 +17,7 @@ export async function getAdminDashboardStats(): Promise<AdminStats> {
       .select("*", { count: "exact", head: true });
 
     // Fetch invitations breakdown
-    const { data: events } = await supabase
-      .from("invitations")
-      .select("*");
+    const { data: events } = await supabase.from("invitations").select("*");
 
     let draftEvents = 0;
     let publishedEvents = 0;
@@ -52,9 +50,7 @@ export async function getAdminDashboardStats(): Promise<AdminStats> {
     });
 
     // Fetch transactions
-    const { data: transactions } = await supabase
-      .from("transactions")
-      .select("*");
+    const { data: transactions } = await supabase.from("transactions").select("*");
 
     let totalOrders = 0;
     let paidOrders = 0;

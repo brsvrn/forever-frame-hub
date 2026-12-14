@@ -58,7 +58,9 @@ export function DashboardStorage({ invitation }: { invitation: InvitationRow }) 
               <HardDrive className="size-8" />
             </div>
             <div>
-              <p className="mb-1 text-sm text-muted-foreground">Kullanılan Alan · {stats.packageName}</p>
+              <p className="mb-1 text-sm text-muted-foreground">
+                Kullanılan Alan · {stats.packageName}
+              </p>
               <h3 className="text-3xl font-semibold text-foreground">
                 {formatBytes(stats.usedBytes)}{" "}
                 <span className="text-xl font-normal text-muted-foreground">

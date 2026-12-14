@@ -63,7 +63,7 @@ export function extractYouTubeVideoId(value?: string | null): string | null {
   try {
     // Check direct regex first for common patterns
     const directMatch = trimmed.match(
-      /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([\w-]{11})/,
+      /(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([\w-]{11})/,
     );
     if (directMatch && directMatch[1]) return directMatch[1];
 
@@ -94,4 +94,3 @@ export function youtubeWatchUrl(videoId?: string | null) {
     ? `https://www.youtube.com/watch?v=${videoId}`
     : null;
 }
-

@@ -62,17 +62,21 @@ describe("calendar output", () => {
   });
 
   it("moves an overnight end time to the following day", () => {
-    const calendar = createScheduleIcs({
-      id: "after-party",
-      title: "After Party",
-      event_date: "2026-08-24",
-      starts_at: "23:00",
-      ends_at: "02:00",
-      timezone: "Europe/Istanbul",
-      venue_name: "",
-      address: "",
-      description: null,
-    }, "demo", new Date("2026-08-01T00:00:00Z"));
+    const calendar = createScheduleIcs(
+      {
+        id: "after-party",
+        title: "After Party",
+        event_date: "2026-08-24",
+        starts_at: "23:00",
+        ends_at: "02:00",
+        timezone: "Europe/Istanbul",
+        venue_name: "",
+        address: "",
+        description: null,
+      },
+      "demo",
+      new Date("2026-08-01T00:00:00Z"),
+    );
     expect(calendar).toContain("DTSTART:20260824T200000Z");
     expect(calendar).toContain("DTEND:20260824T230000Z");
   });

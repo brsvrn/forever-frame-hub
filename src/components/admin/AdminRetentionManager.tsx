@@ -45,7 +45,7 @@ export function AdminRetentionManager({ adminEmail }: AdminRetentionManagerProps
     try {
       const result = await runRetentionScan(adminEmail);
       toast.success(
-        `Tarama tamamlandı! Süresi dolan ${result.expiredCodesDeactivated} kod kapatıldı.`
+        `Tarama tamamlandı! Süresi dolan ${result.expiredCodesDeactivated} kod kapatıldı.`,
       );
       await loadJobs();
     } catch (error) {
@@ -98,8 +98,8 @@ export function AdminRetentionManager({ adminEmail }: AdminRetentionManagerProps
             1. QR Yükleme Penceresi (5 Gün)
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Düğün tarihinden itibaren 5 gün boyunca misafirler masadaki QR kodu okutarak fotoğraf/video
-            yükleyebilir. 5 gün sonra yükleme otomatik kapanır.
+            Düğün tarihinden itibaren 5 gün boyunca misafirler masadaki QR kodu okutarak
+            fotoğraf/video yükleyebilir. 5 gün sonra yükleme otomatik kapanır.
           </p>
         </div>
 

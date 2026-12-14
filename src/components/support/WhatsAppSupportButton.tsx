@@ -15,16 +15,12 @@ export function WhatsAppSupportButton() {
 
   useEffect(() => {
     let cancelled = false;
-    void supabase
-      .rpc("get_public_support_settings")
-      .then(({ data }) => {
-        const settings = data as { whatsapp_number?: string; support_phone?: string } | null;
-        if (!cancelled) {
-          setNumber(
-            settings?.whatsapp_number || settings?.support_phone || DEFAULT_WHATSAPP_NUMBER,
-          );
-        }
-      });
+    void supabase.rpc("get_public_support_settings").then(({ data }) => {
+      const settings = data as { whatsapp_number?: string; support_phone?: string } | null;
+      if (!cancelled) {
+        setNumber(settings?.whatsapp_number || settings?.support_phone || DEFAULT_WHATSAPP_NUMBER);
+      }
+    });
     return () => {
       cancelled = true;
     };

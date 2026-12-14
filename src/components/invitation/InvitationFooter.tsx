@@ -89,13 +89,13 @@ export function InvitationFooter({
         className="w-full max-w-xl"
       >
         {/* Couple Names / Header */}
-        <h3
-          className={`break-words text-3xl sm:text-5xl ${theme.styles.typography.display}`}
-        >
+        <h3 className={`break-words text-3xl sm:text-5xl ${theme.styles.typography.display}`}>
           {draft.partnerOne && draft.partnerTwo ? (
             <>
               <span>{draft.partnerOne}</span>
-              <span className={`mx-2 sm:mx-3 inline-block ${theme.styles.typography.ampersand || "opacity-75 font-serif"}`}>
+              <span
+                className={`mx-2 sm:mx-3 inline-block ${theme.styles.typography.ampersand || "opacity-75 font-serif"}`}
+              >
                 &
               </span>
               <span>{draft.partnerTwo}</span>
@@ -107,7 +107,9 @@ export function InvitationFooter({
 
         {/* Date & Location */}
         {(dateLabel || locationLabel) && (
-          <p className={`mt-4 font-sans text-xs sm:text-sm font-bold tracking-[0.16em] uppercase ${theme.styles.mutedTextColor || "text-white/80"}`}>
+          <p
+            className={`mt-4 font-sans text-xs sm:text-sm font-bold tracking-[0.16em] uppercase ${theme.styles.mutedTextColor || "text-white/80"}`}
+          >
             {[dateLabel, locationLabel].filter(Boolean).join(" · ")}
           </p>
         )}
