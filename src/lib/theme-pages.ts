@@ -97,7 +97,7 @@ const midnightSceneImages = {
 };
 
 export function themePageDescription(theme: ThemeConfig) {
-  return `${theme.name}, ${categoryDescriptions[theme.category]} Tema; mobil davetiye, LCV, etkinlik programı, takvim ve QR anı toplama özellikleriyle uyumludur.`;
+  return `${theme.name} — ${theme.tag.tr}. ${categoryDescriptions[theme.category]} Tema; mobil davetiye, LCV, etkinlik programı, takvim ve QR anı toplama özellikleriyle uyumludur.`;
 }
 
 export function themeEditorialContent(theme: ThemeConfig) {
