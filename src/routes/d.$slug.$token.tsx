@@ -17,7 +17,9 @@ export const Route = createFileRoute("/d/$slug/$token")({
     const guestTitle = loaderData
       ? `Sayın ${loaderData.guestName}, Özel Düğün Davetiyeniz`
       : "Özel Davetiye | MemoryWedding";
-    const guestDesc = loaderData?.welcomeMessage || "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
+    const guestDesc =
+      loaderData?.welcomeMessage ||
+      "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
     const imageUrl = loaderData
       ? `${siteOrigin}/api/share-image/${loaderData.invitationSlug}`
       : `${siteOrigin}/og-image.png`;

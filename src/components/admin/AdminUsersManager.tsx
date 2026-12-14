@@ -48,16 +48,11 @@ export function AdminUsersManager({ adminEmail }: AdminUsersManagerProps) {
     const willGrant = roleActionUser.role !== "admin";
 
     try {
-      await toggleUserAdminRole(
-        adminEmail,
-        roleActionUser.id,
-        roleActionUser.email,
-        willGrant
-      );
+      await toggleUserAdminRole(adminEmail, roleActionUser.id, roleActionUser.email, willGrant);
       toast.success(
         willGrant
           ? `${roleActionUser.email} kullanıcısına yönetici yetkisi verildi.`
-          : `${roleActionUser.email} kullanıcısının yönetici yetkisi kaldırıldı.`
+          : `${roleActionUser.email} kullanıcısının yönetici yetkisi kaldırıldı.`,
       );
       setRoleActionUser(null);
       await loadUsers();
@@ -79,8 +74,7 @@ export function AdminUsersManager({ adminEmail }: AdminUsersManagerProps) {
   const filteredUsers = users.filter((u) => {
     const q = searchQuery.toLowerCase();
     return (
-      u.email.toLowerCase().includes(q) ||
-      (u.fullName && u.fullName.toLowerCase().includes(q))
+      u.email.toLowerCase().includes(q) || (u.fullName && u.fullName.toLowerCase().includes(q))
     );
   });
 
@@ -181,9 +175,7 @@ export function AdminUsersManager({ adminEmail }: AdminUsersManagerProps) {
                       <div className="font-semibold text-foreground">
                         {formatCurrency(user.totalSpent)}
                       </div>
-                      <div className="text-muted-foreground mt-0.5">
-                        {user.orderCount} Sipariş
-                      </div>
+                      <div className="text-muted-foreground mt-0.5">{user.orderCount} Sipariş</div>
                     </td>
 
                     {/* Created date */}
@@ -194,7 +186,9 @@ export function AdminUsersManager({ adminEmail }: AdminUsersManagerProps) {
                     {/* Role Action Button */}
                     <td className="px-5 py-4 text-right">
                       {user.email === adminEmail ? (
-                        <span className="text-xs text-muted-foreground/60 italic">Siz (Mevcut)</span>
+                        <span className="text-xs text-muted-foreground/60 italic">
+                          Siz (Mevcut)
+                        </span>
                       ) : (
                         <button
                           onClick={() => setRoleActionUser(user)}

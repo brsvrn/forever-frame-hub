@@ -9,14 +9,7 @@ interface DraggableGuestProps {
 }
 
 export function DraggableGuest({ guest, isOverlay }: DraggableGuestProps) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: guest.id,
     data: {
       type: "Guest",
@@ -50,9 +43,7 @@ export function DraggableGuest({ guest, isOverlay }: DraggableGuestProps) {
       }`}
     >
       <div className="flex flex-col overflow-hidden">
-        <span className="truncate text-sm font-medium text-foreground">
-          {guest.guest_name}
-        </span>
+        <span className="truncate text-sm font-medium text-foreground">{guest.guest_name}</span>
         {guest.party_size > 1 && (
           <span className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
             <Users className="w-3 h-3" /> {guest.party_size} Kişi

@@ -132,13 +132,17 @@ export function DashboardOverview({ invitation }: { invitation: InvitationRow })
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-foreground">{rsvp.guest_name}</p>
-                  <p className="text-xs text-muted-foreground">{statusLabel[rsvp.status] ?? rsvp.status}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {statusLabel[rsvp.status] ?? rsvp.status}
+                  </p>
                 </div>
                 <span className="text-xs text-foreground">{rsvp.party_size ?? 0} kişi</span>
               </div>
             ))}
             {stats && stats.recentRsvps.length === 0 ? (
-              <p className="py-10 text-center text-sm text-muted-foreground">Henüz bir LCV yanıtı yok.</p>
+              <p className="py-10 text-center text-sm text-muted-foreground">
+                Henüz bir LCV yanıtı yok.
+              </p>
             ) : null}
           </div>
         </article>
@@ -177,7 +181,9 @@ export function DashboardOverview({ invitation }: { invitation: InvitationRow })
         <article className="rounded-[1.75rem] border border-border bg-card p-6">
           <div>
             <p className="text-sm text-foreground">LCV Dağılımı</p>
-            <p className="mt-1 text-xs text-muted-foreground">Katılımcı sayısına göre canlı görünüm</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Katılımcı sayısına göre canlı görünüm
+            </p>
           </div>
           <div className="relative mt-2 h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -210,7 +216,9 @@ export function DashboardOverview({ invitation }: { invitation: InvitationRow })
             <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
               <div>
                 <p className="font-display text-3xl text-foreground">{chartTotal}</p>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground">katılımcı</p>
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                  katılımcı
+                </p>
               </div>
             </div>
           </div>

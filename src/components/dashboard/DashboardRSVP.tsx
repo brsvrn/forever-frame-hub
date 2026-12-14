@@ -11,11 +11,7 @@ import {
 } from "lucide-react";
 import type { InvitationRow, RsvpRow } from "@/lib/invitations.api";
 import { getRsvpResults, type RsvpResults } from "@/lib/rsvp.functions";
-import {
-  createRsvpSpreadsheetXml,
-  pdfSafeText,
-  summarizeRsvpQuestions,
-} from "@/lib/rsvp-export";
+import { createRsvpSpreadsheetXml, pdfSafeText, summarizeRsvpQuestions } from "@/lib/rsvp-export";
 
 export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
   const [rsvps, setRsvps] = useState<RsvpRow[] | null>(null);
@@ -34,7 +30,9 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
   }, [invitation.id]);
 
   if (loadError) {
-    return <div className="rounded-xl border border-rose/30 bg-rose/10 p-5 text-rose">{loadError}</div>;
+    return (
+      <div className="rounded-xl border border-rose/30 bg-rose/10 p-5 text-rose">{loadError}</div>
+    );
   }
 
   if (!rsvps) {
@@ -102,7 +100,12 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
   );
   const questionSummaryRows = questionSummaries.flatMap((summary) =>
     summary.values.length
-      ? summary.values.map((value) => [summary.label, value.label, value.count, summary.responseCount])
+      ? summary.values.map((value) => [
+          summary.label,
+          value.label,
+          value.count,
+          summary.responseCount,
+        ])
       : [[summary.label, "Henüz yanıt yok", 0, 0]],
   );
 
@@ -184,7 +187,11 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     doc.setFont("helvetica", "bold");
     doc.setFontSize(17);
-    doc.text(pdfSafeText(`${invitation.partner_one} & ${invitation.partner_two} - LCV Raporu`), 14, 18);
+    doc.text(
+      pdfSafeText(`${invitation.partner_one} & ${invitation.partner_two} - LCV Raporu`),
+      14,
+      18,
+    );
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.text(
@@ -320,7 +327,9 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
         </div>
         <div className="bg-surface border border-sky-900/30 rounded-xl p-4 flex flex-col items-center justify-center text-center">
           <p className="text-sky-500/70 text-sm mb-1">Yanıt Beklenen</p>
-          <p className="text-2xl font-semibold text-sky-400">{details?.pendingGuestLinks.length || 0}</p>
+          <p className="text-2xl font-semibold text-sky-400">
+            {details?.pendingGuestLinks.length || 0}
+          </p>
         </div>
       </div>
 
@@ -397,7 +406,9 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
                       {guest.guest_email || guest.guest_phone || "İletişim bilgisi yok"}
                     </p>
                   </div>
-                  <span className="text-xs text-muted-foreground">{guest.invited_party_size} kişi</span>
+                  <span className="text-xs text-muted-foreground">
+                    {guest.invited_party_size} kişi
+                  </span>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
                   {guest.view_count > 0
@@ -420,7 +431,10 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             {questionSummaries.map((summary) => (
-              <article key={summary.questionId} className="rounded-xl border border-border bg-surface p-4">
+              <article
+                key={summary.questionId}
+                className="rounded-xl border border-border bg-surface p-4"
+              >
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-medium text-foreground">{summary.label}</p>
                   <span className="whitespace-nowrap text-xs text-muted-foreground">

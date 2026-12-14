@@ -28,4 +28,3 @@ describe("payment boundary", () => {
     expect(paymentActions).not.toContain('data.email !== "brsvrn@gmail.com"');
   });
 });
-

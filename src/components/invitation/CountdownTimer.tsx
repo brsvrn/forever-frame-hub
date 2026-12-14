@@ -62,7 +62,7 @@ export function CountdownTimer({
   title?: string;
 }) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(() =>
-    calculateTimeLeft(eventDate, eventTime)
+    calculateTimeLeft(eventDate, eventTime),
   );
 
   useEffect(() => {
@@ -77,8 +77,7 @@ export function CountdownTimer({
   if (!eventDate || !timeLeft) return null;
 
   const sectionTitle =
-    title ||
-    (lang === "tr" ? "Büyük Kutlamaya Son" : "Countdown to Celebration");
+    title || (lang === "tr" ? "Büyük Kutlamaya Son" : "Countdown to Celebration");
 
   const pad = (n: number) => n.toString().padStart(2, "0");
 
@@ -101,7 +100,12 @@ export function CountdownTimer({
         {/* Section Header */}
         <div className="mb-10 flex items-center justify-center gap-3 sm:mb-12">
           <span className="h-px w-10 sm:w-16 bg-white/20" aria-hidden="true" />
-          <p className={theme.styles.typography.subheading || "text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-white/70"}>
+          <p
+            className={
+              theme.styles.typography.subheading ||
+              "text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-white/70"
+            }
+          >
             {sectionTitle}
           </p>
           <span className="h-px w-10 sm:w-16 bg-white/20" aria-hidden="true" />
@@ -109,7 +113,9 @@ export function CountdownTimer({
 
         {timeLeft.isPast ? (
           <div className={`rounded-3xl p-8 shadow-2xl ${theme.styles.cards.wrapper}`}>
-            <Sparkles className={`mx-auto mb-3 size-8 ${theme.styles.accentColor || "text-amber-300"} animate-pulse`} />
+            <Sparkles
+              className={`mx-auto mb-3 size-8 ${theme.styles.accentColor || "text-amber-300"} animate-pulse`}
+            />
             <p className={`text-2xl sm:text-3xl ${theme.styles.typography.display}`}>
               {lang === "tr" ? "Büyük Gün Geldi!" : "The Big Day is Here!"}
             </p>
@@ -130,10 +136,14 @@ export function CountdownTimer({
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`group relative flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-2xl transition-all duration-300 ${theme.styles.cards.wrapper}`}
               >
-                <span className={`font-sans text-2xl sm:text-4xl lg:text-5xl font-bold leading-none tracking-tight tabular-nums ${theme.styles.textColor || "text-white"}`}>
+                <span
+                  className={`font-sans text-2xl sm:text-4xl lg:text-5xl font-bold leading-none tracking-tight tabular-nums ${theme.styles.textColor || "text-white"}`}
+                >
                   {unit.value}
                 </span>
-                <span className={`font-sans mt-2.5 text-[10px] sm:text-[12px] uppercase tracking-[0.2em] font-bold transition-colors ${theme.styles.mutedTextColor || "text-white/75"}`}>
+                <span
+                  className={`font-sans mt-2.5 text-[10px] sm:text-[12px] uppercase tracking-[0.2em] font-bold transition-colors ${theme.styles.mutedTextColor || "text-white/75"}`}
+                >
                   {unit.label}
                 </span>
               </motion.div>

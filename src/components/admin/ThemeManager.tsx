@@ -41,7 +41,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
     setLoading(true);
     try {
       let data = await getThemes(true);
-      
+
       // Check if the new premium themes exist in the DB
       const hasNewThemes = data.some((t: any) => t.theme_id === "midnight");
 
@@ -50,7 +50,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
         // Archive old themes to clean up the view
         for (const oldTheme of data) {
           if (!oldTheme.deleted_at) {
-             await archiveTheme(adminEmail, oldTheme.id);
+            await archiveTheme(adminEmail, oldTheme.id);
           }
         }
 
@@ -60,7 +60,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
             theme_id: t.id,
             name: t.name,
             config: { ...t, thumbnailUrl: t.image },
-            is_active: true
+            is_active: true,
           });
         }
         data = await getThemes(true);
@@ -188,7 +188,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                   <h3 className="text-foreground font-medium">{theme.name}</h3>
                   <span className="text-xs text-zinc-500 font-mono">{theme.theme_id}</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4 h-10 line-clamp-2">{theme.description}</p>
+                <p className="text-sm text-muted-foreground mb-4 h-10 line-clamp-2">
+                  {theme.description}
+                </p>
                 <div className="mb-4 text-sm text-muted-foreground">
                   <p className="flex items-center gap-1 text-rose-400 font-medium">
                     <AlertTriangle className="w-4 h-4" /> {theme.usageCount} aktif kullanım
@@ -270,7 +272,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                   <h4 className="text-foreground font-medium mb-3">Tasarım (Config)</h4>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Ana Renk (Primary)</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Ana Renk (Primary)
+                      </label>
                       <div className="flex gap-2">
                         <input
                           type="color"
@@ -306,7 +310,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Font Ailesi</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Font Ailesi
+                      </label>
                       <select
                         className="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground text-sm"
                         value={config.font}
@@ -320,7 +326,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Animasyon Preset</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Animasyon Preset
+                      </label>
                       <select
                         className="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground text-sm"
                         value={config.animationPreset}
@@ -349,7 +357,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Gölge (Shadow)</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Gölge (Shadow)
+                      </label>
                       <select
                         className="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground text-sm"
                         value={config.shadow}
@@ -362,7 +372,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Buton Stili</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Buton Stili
+                      </label>
                       <select
                         className="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground text-sm"
                         value={config.buttonVariant}
@@ -375,7 +387,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm text-muted-foreground mb-1">Ayraç Stili</label>
+                      <label className="block text-sm text-muted-foreground mb-1">
+                        Ayraç Stili
+                      </label>
                       <select
                         className="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground text-sm"
                         value={config.dividerStyle}
@@ -405,7 +419,9 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-muted-foreground mb-1">Kapak Videosu (URL)</label>
+                    <label className="block text-sm text-muted-foreground mb-1">
+                      Kapak Videosu (URL)
+                    </label>
                     <input
                       type="text"
                       className="w-full bg-card border border-border rounded-lg px-4 py-2 text-foreground text-sm"

@@ -55,26 +55,29 @@ export const getRsvpResults = createServerFn({ method: "GET" })
     await requireEventPermission(request, data.invitationId, "view_rsvp");
     const { getServiceSupabase } = await import("./supabase-admin");
     const admin = getServiceSupabase();
-    const [{ data: rsvps }, { data: questions }, { data: schedules }, { data: pendingLinks }] = await Promise.all([
-      admin
-        .from("rsvps")
-        .select("*")
-        .eq("invitation_id", data.invitationId)
-        .order("created_at", { ascending: false }),
-      admin
-        .from("event_custom_questions")
-        .select("id,label,question_type")
-        .eq("invitation_id", data.invitationId),
-      admin.from("event_schedules").select("id,title").eq("invitation_id", data.invitationId),
-      admin
-        .from("event_guest_links")
-        .select("id,guest_name,guest_email,guest_phone,invited_party_size,last_opened_at,view_count")
-        .eq("invitation_id", data.invitationId)
-        .is("rsvp_status", null)
-        .is("revoked_at", null)
-        .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-        .order("created_at", { ascending: false }),
-    ]);
+    const [{ data: rsvps }, { data: questions }, { data: schedules }, { data: pendingLinks }] =
+      await Promise.all([
+        admin
+          .from("rsvps")
+          .select("*")
+          .eq("invitation_id", data.invitationId)
+          .order("created_at", { ascending: false }),
+        admin
+          .from("event_custom_questions")
+          .select("id,label,question_type")
+          .eq("invitation_id", data.invitationId),
+        admin.from("event_schedules").select("id,title").eq("invitation_id", data.invitationId),
+        admin
+          .from("event_guest_links")
+          .select(
+            "id,guest_name,guest_email,guest_phone,invited_party_size,last_opened_at,view_count",
+          )
+          .eq("invitation_id", data.invitationId)
+          .is("rsvp_status", null)
+          .is("revoked_at", null)
+          .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+          .order("created_at", { ascending: false }),
+      ]);
     const rsvpIds = (rsvps ?? []).map((row) => row.id);
     let selections: RsvpResults["selections"] = [];
     let answers: RsvpResults["answers"] = [];
@@ -123,24 +126,24 @@ export const getPublicRsvpForm = createServerFn({ method: "GET" })
     const { ensureCoreEventSettings } = await import("./event-settings.server");
     await ensureCoreEventSettings(admin, data.invitationId);
     const [{ data: settings }, { data: questions }, { data: schedules }] = await Promise.all([
-        admin
-          .from("event_rsvp_settings")
-          .select("*")
-          .eq("invitation_id", data.invitationId)
-          .maybeSingle(),
-        admin
-          .from("event_custom_questions")
-          .select("id,question_type,label,help_text,options,is_required,sort_order")
-          .eq("invitation_id", data.invitationId)
-          .eq("is_active", true)
-          .order("sort_order"),
-        admin
-          .from("event_schedules")
-          .select("id,title,event_date,starts_at,venue_name,sort_order")
-          .eq("invitation_id", data.invitationId)
-          .eq("is_visible", true)
-          .order("sort_order"),
-      ]);
+      admin
+        .from("event_rsvp_settings")
+        .select("*")
+        .eq("invitation_id", data.invitationId)
+        .maybeSingle(),
+      admin
+        .from("event_custom_questions")
+        .select("id,question_type,label,help_text,options,is_required,sort_order")
+        .eq("invitation_id", data.invitationId)
+        .eq("is_active", true)
+        .order("sort_order"),
+      admin
+        .from("event_schedules")
+        .select("id,title,event_date,starts_at,venue_name,sort_order")
+        .eq("invitation_id", data.invitationId)
+        .eq("is_visible", true)
+        .order("sort_order"),
+    ]);
     if (!invitation?.is_published || !invitation.is_paid || settings?.is_enabled === false) {
       throw new Error("LCV formu kullanıma açık değil.");
     }
@@ -150,11 +153,18 @@ export const getPublicRsvpForm = createServerFn({ method: "GET" })
       const tokenHash = await hashOpaqueToken(data.guestToken);
       const { data: link } = await admin
         .from("event_guest_links")
-        .select("id,guest_name,guest_email,guest_phone,invited_party_size,schedule_ids,expires_at,revoked_at,rsvp_status")
+        .select(
+          "id,guest_name,guest_email,guest_phone,invited_party_size,schedule_ids,expires_at,revoked_at,rsvp_status",
+        )
         .eq("invitation_id", data.invitationId)
         .eq("token_hash", tokenHash)
         .maybeSingle();
-      if (link && !link.revoked_at && !link.rsvp_status && (!link.expires_at || new Date(link.expires_at) > new Date())) {
+      if (
+        link &&
+        !link.revoked_at &&
+        !link.rsvp_status &&
+        (!link.expires_at || new Date(link.expires_at) > new Date())
+      ) {
         personalGuest = {
           id: link.id,
           name: link.guest_name,
@@ -167,7 +177,7 @@ export const getPublicRsvpForm = createServerFn({ method: "GET" })
     }
     const visibleSchedules = personalGuest?.scheduleIds?.length
       ? (schedules ?? []).filter((schedule) => personalGuest.scheduleIds.includes(schedule.id))
-      : schedules ?? [];
+      : (schedules ?? []);
     return { settings, questions: questions ?? [], schedules: visibleSchedules, personalGuest };
   });
 
@@ -189,22 +199,22 @@ export const submitAdvancedRsvp = createServerFn({ method: "POST" })
     const { ensureCoreEventSettings } = await import("./event-settings.server");
     await ensureCoreEventSettings(admin, data.invitationId);
     const [{ data: settings }, { data: questions }, { data: schedules }] = await Promise.all([
-        admin
-          .from("event_rsvp_settings")
-          .select("*")
-          .eq("invitation_id", data.invitationId)
-          .maybeSingle(),
-        admin
-          .from("event_custom_questions")
-          .select("id,question_type,options,is_required")
-          .eq("invitation_id", data.invitationId)
-          .eq("is_active", true),
-        admin
-          .from("event_schedules")
-          .select("id")
-          .eq("invitation_id", data.invitationId)
-          .eq("is_visible", true),
-      ]);
+      admin
+        .from("event_rsvp_settings")
+        .select("*")
+        .eq("invitation_id", data.invitationId)
+        .maybeSingle(),
+      admin
+        .from("event_custom_questions")
+        .select("id,question_type,options,is_required")
+        .eq("invitation_id", data.invitationId)
+        .eq("is_active", true),
+      admin
+        .from("event_schedules")
+        .select("id")
+        .eq("invitation_id", data.invitationId)
+        .eq("is_visible", true),
+    ]);
     if (!invitation?.is_published || !invitation.is_paid || settings?.is_enabled === false) {
       throw new Error("LCV formu kullanıma açık değil.");
     }
@@ -230,7 +240,12 @@ export const submitAdvancedRsvp = createServerFn({ method: "POST" })
         .eq("invitation_id", data.invitationId)
         .eq("token_hash", tokenHash)
         .maybeSingle();
-      if (!link || link.revoked_at || link.rsvp_status || (link.expires_at && new Date(link.expires_at) <= new Date())) {
+      if (
+        !link ||
+        link.revoked_at ||
+        link.rsvp_status ||
+        (link.expires_at && new Date(link.expires_at) <= new Date())
+      ) {
         throw new Error("Kişisel davet bağlantısı artık kullanılamıyor.");
       }
       personalLink = link;
@@ -267,7 +282,9 @@ export const submitAdvancedRsvp = createServerFn({ method: "POST" })
     }
     if (personalLink?.schedule_ids.length) {
       const invitedSchedules = new Set(personalLink.schedule_ids);
-      if (data.scheduleSelections.some((selection) => !invitedSchedules.has(selection.scheduleId))) {
+      if (
+        data.scheduleSelections.some((selection) => !invitedSchedules.has(selection.scheduleId))
+      ) {
         throw new Error("Bu bağlantıya açık olmayan bir etkinlik seçildi.");
       }
     }

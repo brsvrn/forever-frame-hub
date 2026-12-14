@@ -44,7 +44,11 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
   }, []);
 
   const handlePurgeTestOrders = async () => {
-    if (!window.confirm("Veritabanındaki tüm test / deneme sipariş kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?")) {
+    if (
+      !window.confirm(
+        "Veritabanındaki tüm test / deneme sipariş kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?",
+      )
+    ) {
       return;
     }
     setPurging(true);
@@ -88,7 +92,8 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
               Hoş Geldiniz, {adminEmail.split("@")[0]}
             </h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-xl">
-              MemoryWedding platformundaki tüm gerçek etkinlikleri, canlı ödemeleri, kullanım kodlarını ve sistem ayarlarını buradan yönetebilirsiniz.
+              MemoryWedding platformundaki tüm gerçek etkinlikleri, canlı ödemeleri, kullanım
+              kodlarını ve sistem ayarlarını buradan yönetebilirsiniz.
             </p>
           </div>
 
@@ -125,7 +130,8 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
                 Geliştirme / Test Sipariş Kaydı Bulundu ({stats?.testOrdersCount} adet)
               </h4>
               <p className="text-xs text-amber-200/80 mt-0.5 leading-relaxed">
-                Veritabanında önceki testlerden kalan <strong>{stats?.testOrdersCount} adet</strong> test işlemi tespit edildi. Bunlar canlı cironuza <u>dahil edilmemiştir</u>.
+                Veritabanında önceki testlerden kalan <strong>{stats?.testOrdersCount} adet</strong>{" "}
+                test işlemi tespit edildi. Bunlar canlı cironuza <u>dahil edilmemiştir</u>.
               </p>
             </div>
           </div>
@@ -145,7 +151,9 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
         {/* Total Revenue */}
         <div className="bg-card/70 backdrop-blur-md border border-border/80 rounded-2xl p-5 relative overflow-hidden transition-all hover:border-gold/40 hover:shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Toplam Ciro (Net Canlı)</span>
+            <span className="text-xs font-medium text-muted-foreground">
+              Toplam Ciro (Net Canlı)
+            </span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </div>
@@ -174,7 +182,9 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
               {loading ? "..." : stats?.totalEvents || 0}
             </div>
             <div className="text-xs text-muted-foreground mt-1 flex items-center gap-2">
-              <span className="text-blue-400 font-medium">{stats?.publishedEvents || 0} Yayında</span>
+              <span className="text-blue-400 font-medium">
+                {stats?.publishedEvents || 0} Yayında
+              </span>
               <span>•</span>
               <span>{stats?.draftEvents || 0} Taslak</span>
             </div>
@@ -243,7 +253,8 @@ export function AdminDashboardOverview({ onNavigateTab, adminEmail }: AdminDashb
               <div className="p-3 rounded-xl bg-surface/50 border border-border/50 text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Gizlilik Koruması Aktif:</strong> Misafirlerin yüklediği özel fotoğraflar admin panelinde gösterilmez; yalnızca adet ve depolama boyutu izlenir.
+                  <strong>Gizlilik Koruması Aktif:</strong> Misafirlerin yüklediği özel fotoğraflar
+                  admin panelinde gösterilmez; yalnızca adet ve depolama boyutu izlenir.
                 </span>
               </div>
             </div>

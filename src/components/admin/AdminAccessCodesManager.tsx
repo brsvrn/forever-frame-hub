@@ -411,7 +411,9 @@ export function AdminAccessCodesManager({ adminEmail }: AdminAccessCodesManagerP
                   onChange={(e) => setIsOwnerCode(e.target.checked)}
                   className="rounded border-border text-gold focus:ring-gold"
                 />
-                <span className="font-semibold text-gold">Site Sahibi VIP Kodu (Sınırsız Kullanım)</span>
+                <span className="font-semibold text-gold">
+                  Site Sahibi VIP Kodu (Sınırsız Kullanım)
+                </span>
               </label>
 
               <label className="flex items-center gap-2 cursor-pointer text-muted-foreground">

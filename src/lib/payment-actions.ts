@@ -4,22 +4,24 @@ import { z } from "zod";
 import { generatePayTRToken, type PayTRConfig, type PayTRTokenPayload } from "./paytr";
 import { getServiceSupabase } from "./supabase-admin";
 
-const trackingInput = z.object({
-  first_utm_source: z.string().optional(),
-  first_utm_medium: z.string().optional(),
-  first_utm_campaign: z.string().optional(),
-  first_utm_content: z.string().optional(),
-  first_utm_term: z.string().optional(),
-  last_utm_source: z.string().optional(),
-  last_utm_medium: z.string().optional(),
-  last_utm_campaign: z.string().optional(),
-  last_utm_content: z.string().optional(),
-  last_utm_term: z.string().optional(),
-  gclid: z.string().optional(),
-  fbclid: z.string().optional(),
-  landing_page: z.string().optional(),
-  referrer: z.string().optional(),
-}).optional();
+const trackingInput = z
+  .object({
+    first_utm_source: z.string().optional(),
+    first_utm_medium: z.string().optional(),
+    first_utm_campaign: z.string().optional(),
+    first_utm_content: z.string().optional(),
+    first_utm_term: z.string().optional(),
+    last_utm_source: z.string().optional(),
+    last_utm_medium: z.string().optional(),
+    last_utm_campaign: z.string().optional(),
+    last_utm_content: z.string().optional(),
+    last_utm_term: z.string().optional(),
+    gclid: z.string().optional(),
+    fbclid: z.string().optional(),
+    landing_page: z.string().optional(),
+    referrer: z.string().optional(),
+  })
+  .optional();
 
 const paymentInput = z.object({
   invitationId: z.string().uuid(),
@@ -79,18 +81,14 @@ export const initiatePayment = createServerFn({ method: "POST" })
 
       const configuredTestAmount = Number(process.env.PAYTR_TEST_AMOUNT_KURUS);
       const isTestMode = process.env.PAYTR_TEST_MODE !== "0";
-      if (
-        isTestMode &&
-        Number.isSafeInteger(configuredTestAmount) &&
-        configuredTestAmount > 0
-      ) {
+      if (isTestMode && Number.isSafeInteger(configuredTestAmount) && configuredTestAmount > 0) {
         amount = configuredTestAmount;
       }
 
       const isTestOrder = isTestMode || user.email?.endsWith("@test.com");
 
       merchantOid = `FFH${Date.now()}${crypto.randomUUID().replace(/-/g, "").slice(0, 8)}`;
-      
+
       const insertData: Record<string, any> = {
         user_id: user.id,
         invitation_id: data.invitationId,
@@ -106,15 +104,23 @@ export const initiatePayment = createServerFn({ method: "POST" })
       };
 
       if (data.tracking) {
-        if (data.tracking.first_utm_source) insertData.first_utm_source = data.tracking.first_utm_source;
-        if (data.tracking.first_utm_medium) insertData.first_utm_medium = data.tracking.first_utm_medium;
-        if (data.tracking.first_utm_campaign) insertData.first_utm_campaign = data.tracking.first_utm_campaign;
-        if (data.tracking.first_utm_content) insertData.first_utm_content = data.tracking.first_utm_content;
+        if (data.tracking.first_utm_source)
+          insertData.first_utm_source = data.tracking.first_utm_source;
+        if (data.tracking.first_utm_medium)
+          insertData.first_utm_medium = data.tracking.first_utm_medium;
+        if (data.tracking.first_utm_campaign)
+          insertData.first_utm_campaign = data.tracking.first_utm_campaign;
+        if (data.tracking.first_utm_content)
+          insertData.first_utm_content = data.tracking.first_utm_content;
         if (data.tracking.first_utm_term) insertData.first_utm_term = data.tracking.first_utm_term;
-        if (data.tracking.last_utm_source) insertData.last_utm_source = data.tracking.last_utm_source;
-        if (data.tracking.last_utm_medium) insertData.last_utm_medium = data.tracking.last_utm_medium;
-        if (data.tracking.last_utm_campaign) insertData.last_utm_campaign = data.tracking.last_utm_campaign;
-        if (data.tracking.last_utm_content) insertData.last_utm_content = data.tracking.last_utm_content;
+        if (data.tracking.last_utm_source)
+          insertData.last_utm_source = data.tracking.last_utm_source;
+        if (data.tracking.last_utm_medium)
+          insertData.last_utm_medium = data.tracking.last_utm_medium;
+        if (data.tracking.last_utm_campaign)
+          insertData.last_utm_campaign = data.tracking.last_utm_campaign;
+        if (data.tracking.last_utm_content)
+          insertData.last_utm_content = data.tracking.last_utm_content;
         if (data.tracking.gclid) insertData.gclid = data.tracking.gclid;
         if (data.tracking.fbclid) insertData.fbclid = data.tracking.fbclid;
         if (data.tracking.landing_page) insertData.landing_page = data.tracking.landing_page;

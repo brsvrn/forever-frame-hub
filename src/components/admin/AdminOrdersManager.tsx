@@ -86,7 +86,9 @@ export function AdminOrdersManager({ adminEmail }: AdminOrdersManagerProps) {
   };
 
   const handleDeleteOrder = async (orderId: string, merchantOid: string) => {
-    if (!window.confirm(`'${merchantOid}' numaralı sipariş kaydını silmek istediğinize emin misiniz?`)) {
+    if (
+      !window.confirm(`'${merchantOid}' numaralı sipariş kaydını silmek istediğinize emin misiniz?`)
+    ) {
       return;
     }
     setDeletingId(orderId);
@@ -105,7 +107,11 @@ export function AdminOrdersManager({ adminEmail }: AdminOrdersManagerProps) {
   };
 
   const handlePurgeTestOrders = async () => {
-    if (!window.confirm("Veritabanındaki tüm test / deneme sipariş kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?")) {
+    if (
+      !window.confirm(
+        "Veritabanındaki tüm test / deneme sipariş kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?",
+      )
+    ) {
       return;
     }
     setPurging(true);
@@ -146,9 +152,12 @@ export function AdminOrdersManager({ adminEmail }: AdminOrdersManagerProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-foreground">Sipariş & PayTR Yönetimi</h2>
+          <h2 className="text-2xl font-display font-bold text-foreground">
+            Sipariş & PayTR Yönetimi
+          </h2>
           <p className="text-sm text-muted-foreground">
-            Tüm gerçek PayTR işlemlerini, canlı ciroyu, UTM dönüşüm kaynaklarını ve iade durumlarını izleyin.
+            Tüm gerçek PayTR işlemlerini, canlı ciroyu, UTM dönüşüm kaynaklarını ve iade durumlarını
+            izleyin.
           </p>
         </div>
 

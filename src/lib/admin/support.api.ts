@@ -49,7 +49,7 @@ export async function updateSupportTicket(
     status?: "new" | "in_progress" | "waiting_user" | "resolved" | "closed";
     priority?: "low" | "normal" | "high" | "urgent";
     adminNotes?: string | null;
-  }
+  },
 ) {
   const payload: any = {
     updated_at: new Date().toISOString(),
@@ -99,4 +99,3 @@ export async function createSupportTicket(params: {
   if (error) throw error;
   return data;
 }
-

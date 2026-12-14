@@ -6,8 +6,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GOOGLE_TAG_MANAGER_ID}');`;
 
-export const GOOGLE_TAG_MANAGER_NOSCRIPT_URL =
-  `https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`;
+export const GOOGLE_TAG_MANAGER_NOSCRIPT_URL = `https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`;
 
 export function renderGoogleTagManagerHead() {
   return `<!-- Google Tag Manager --><script>${GOOGLE_TAG_MANAGER_SCRIPT}</script><!-- End Google Tag Manager -->`;

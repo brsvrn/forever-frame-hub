@@ -11,4 +11,3 @@ export async function hashOpaqueToken(token: string) {
 export function createOpaqueToken() {
   return bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
 }
-

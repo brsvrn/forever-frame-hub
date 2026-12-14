@@ -61,7 +61,7 @@ export function DroppableTable({
   const guestIds = useMemo(() => guests.map((g) => g.id), [guests]);
   const currentCapacity = guests.reduce((sum, g) => sum + g.party_size, 0);
   const isOverCapacity = currentCapacity > table.capacity;
-  
+
   const isRound = table.shape === "round";
 
   const dragStyle = transform
@@ -91,19 +91,27 @@ export function DroppableTable({
         {...listeners}
       >
         <GripHorizontal className="mb-1 h-4 w-4 text-muted-foreground/30" />
-        <span className="font-display font-medium text-foreground text-center px-2">{table.name}</span>
+        <span className="font-display font-medium text-foreground text-center px-2">
+          {table.name}
+        </span>
         <div className="flex items-center gap-1 text-[10px] text-muted-foreground mb-1">
           <Users className="h-2.5 w-2.5" />
           <span>{table.capacity} Kişi</span>
         </div>
         {guests.length > 0 && (
           <div className="flex flex-col items-center gap-0.5 mt-1 overflow-hidden w-full px-2 max-h-24">
-            {guests.map((g, idx) => (
-              <span key={g.id} className="text-[9px] text-muted-foreground/80 text-center truncate w-full" title={g.guest_name}>
-                {g.guest_name}
-                {idx === guests.length - 1 && guests.length > 6 ? "..." : ""}
-              </span>
-            )).slice(0, 6)}
+            {guests
+              .map((g, idx) => (
+                <span
+                  key={g.id}
+                  className="text-[9px] text-muted-foreground/80 text-center truncate w-full"
+                  title={g.guest_name}
+                >
+                  {g.guest_name}
+                  {idx === guests.length - 1 && guests.length > 6 ? "..." : ""}
+                </span>
+              ))
+              .slice(0, 6)}
           </div>
         )}
       </div>
@@ -167,9 +175,7 @@ export function DroppableTable({
         </div>
       </div>
 
-      <div
-        className="flex-1 overflow-y-auto p-3"
-      >
+      <div className="flex-1 overflow-y-auto p-3">
         <SortableContext items={guestIds} strategy={verticalListSortingStrategy}>
           <div className="flex min-h-[150px] flex-col gap-2">
             {guests.length === 0 ? (

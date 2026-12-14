@@ -6,14 +6,12 @@ export function SecuritySection() {
   const features = [
     {
       title: "Erişim Güvenliği",
-      description:
-        "Fotoğraf ve videolar yetkilendirilmiş erişim kurallarıyla korunur.",
+      description: "Fotoğraf ve videolar yetkilendirilmiş erişim kurallarıyla korunur.",
       icon: Lock,
     },
     {
       title: "Etkinlik Gizliliği",
-      description:
-        "Etkinlik yönetim alanı, yetkilendirilmiş kullanıcı erişimiyle korunur.",
+      description: "Etkinlik yönetim alanı, yetkilendirilmiş kullanıcı erişimiyle korunur.",
       icon: EyeOff,
     },
     {

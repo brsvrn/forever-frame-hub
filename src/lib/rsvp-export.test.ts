@@ -40,9 +40,11 @@ describe("RSVP exports", () => {
   });
 
   it("adds a safe additional worksheet to the Excel report", () => {
-    const xml = createRsvpSpreadsheetXml(["Ad"], [["Elif"]], [
-      { name: "Özel Sorular", headers: ["Soru", "Yanıt"], rows: [["Alerji?", "<yok>"]] },
-    ]);
+    const xml = createRsvpSpreadsheetXml(
+      ["Ad"],
+      [["Elif"]],
+      [{ name: "Özel Sorular", headers: ["Soru", "Yanıt"], rows: [["Alerji?", "<yok>"]] }],
+    );
     expect(xml).toContain('ss:Name="Özel Sorular"');
     expect(xml).toContain("&lt;yok&gt;");
   });

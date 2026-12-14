@@ -35,10 +35,12 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
   .validator((input: unknown) =>
     z
       .object({
-        status: z.enum(["all", "real", "test", "success", "pending", "failed", "refunded"]).optional(),
+        status: z
+          .enum(["all", "real", "test", "success", "pending", "failed", "refunded"])
+          .optional(),
       })
       .optional()
-      .parse(input)
+      .parse(input),
   )
   .handler(async ({ data: options }) => {
     await authorizeAdmin();
@@ -51,7 +53,12 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
         .select("*")
         .order("created_at", { ascending: false });
 
-      if (options?.status && options.status !== "all" && options.status !== "real" && options.status !== "test") {
+      if (
+        options?.status &&
+        options.status !== "all" &&
+        options.status !== "real" &&
+        options.status !== "test"
+      ) {
         if (options.status === "success") {
           query = query.in("status", ["success", "paid"]);
         } else if (options.status === "refunded") {
@@ -68,7 +75,9 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
       }
 
       // Collect user profiles and auth emails
-      const userIds = Array.from(new Set((rows || []).map((r: any) => r.user_id).filter(Boolean))) as string[];
+      const userIds = Array.from(
+        new Set((rows || []).map((r: any) => r.user_id).filter(Boolean)),
+      ) as string[];
       const userMap: Record<string, { email?: string; full_name?: string }> = {};
 
       if (userIds.length > 0) {
@@ -106,7 +115,7 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
 
       // Collect invitation info
       const invitationIds = Array.from(
-        new Set((rows || []).map((r: any) => r.invitation_id).filter(Boolean))
+        new Set((rows || []).map((r: any) => r.invitation_id).filter(Boolean)),
       ) as string[];
       const invMap: Record<string, { slug: string; partners: string }> = {};
 
@@ -186,7 +195,7 @@ export const deleteAdminOrderServer = createServerFn({ method: "POST" })
       .object({
         orderId: z.string().uuid(),
       })
-      .parse(input)
+      .parse(input),
   )
   .handler(async ({ data }) => {
     const { user } = await authorizeAdmin(true);
@@ -254,9 +263,11 @@ export const updateOrderAdminNotesServer = createServerFn({ method: "POST" })
       .object({
         orderId: z.string().uuid(),
         notes: z.string().optional(),
-        refundStatus: z.enum(["none", "requested", "under_review", "externally_refunded"]).optional(),
+        refundStatus: z
+          .enum(["none", "requested", "under_review", "externally_refunded"])
+          .optional(),
       })
-      .parse(input)
+      .parse(input),
   )
   .handler(async ({ data }) => {
     const { user } = await authorizeAdmin(true);
@@ -322,7 +333,9 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
       });
 
       // 5. Fetch transactions counts and spent
-      const { data: transactions } = await supabaseAdmin.from("transactions").select("user_id, amount, status");
+      const { data: transactions } = await supabaseAdmin
+        .from("transactions")
+        .select("user_id, amount, status");
       const orderCountMap: Record<string, number> = {};
       const spentMap: Record<string, number> = {};
 
@@ -344,7 +357,10 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
         userMap.set(u.id, {
           id: u.id,
           email: u.email || "kullanici@memorywedding.com",
-          fullName: (u.user_metadata as any)?.full_name || (u.user_metadata as any)?.name || "İsimsiz Kullanıcı",
+          fullName:
+            (u.user_metadata as any)?.full_name ||
+            (u.user_metadata as any)?.name ||
+            "İsimsiz Kullanıcı",
           avatarUrl: (u.user_metadata as any)?.avatar_url,
           role: adminSet.has(u.id) ? "admin" : "user",
           isActive: true,
@@ -382,7 +398,7 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
       console.error("Critical error in getAdminUsersServer", err);
       return [];
     }
-  }
+  },
 );
 
 export const setAdminRoleServer = createServerFn({ method: "POST" })

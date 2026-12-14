@@ -36,7 +36,9 @@ export interface GuestUpload {
 
 export function DashboardGallery({ invitation }: { invitation: InvitationRow }) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [filter, setFilter] = useState<"all" | "photos" | "videos" | "favorites" | "pending">("all");
+  const [filter, setFilter] = useState<"all" | "photos" | "videos" | "favorites" | "pending">(
+    "all",
+  );
   const [search, setSearch] = useState("");
   const [uploads, setUploads] = useState<GuestUpload[]>([]);
   const [loading, setLoading] = useState(true);
@@ -118,7 +120,9 @@ export function DashboardGallery({ invitation }: { invitation: InvitationRow }) 
           try {
             const res = await getGuestUploadViewUrl({ data: { uploadId: newUpload.id } });
             if (res.url) file_url = res.url;
-          } catch {}
+          } catch {
+            // Signed URL is optional; fall back to the stored file_url.
+          }
           if (isMounted) {
             setUploads((prev) => [{ ...newUpload, file_url }, ...prev]);
           }

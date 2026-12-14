@@ -69,10 +69,14 @@ export function captureUTMParams(): TrackingParams {
   };
 
   // Set First Touch if not already present
-  if (!updated.first_utm_source && currentUTM.utm_source) updated.first_utm_source = currentUTM.utm_source;
-  if (!updated.first_utm_medium && currentUTM.utm_medium) updated.first_utm_medium = currentUTM.utm_medium;
-  if (!updated.first_utm_campaign && currentUTM.utm_campaign) updated.first_utm_campaign = currentUTM.utm_campaign;
-  if (!updated.first_utm_content && currentUTM.utm_content) updated.first_utm_content = currentUTM.utm_content;
+  if (!updated.first_utm_source && currentUTM.utm_source)
+    updated.first_utm_source = currentUTM.utm_source;
+  if (!updated.first_utm_medium && currentUTM.utm_medium)
+    updated.first_utm_medium = currentUTM.utm_medium;
+  if (!updated.first_utm_campaign && currentUTM.utm_campaign)
+    updated.first_utm_campaign = currentUTM.utm_campaign;
+  if (!updated.first_utm_content && currentUTM.utm_content)
+    updated.first_utm_content = currentUTM.utm_content;
   if (!updated.first_utm_term && currentUTM.utm_term) updated.first_utm_term = currentUTM.utm_term;
   if (!updated.landing_page) updated.landing_page = currentPath;
   if (!updated.referrer) updated.referrer = currentReferrer;
