@@ -26,7 +26,7 @@ export function HeroContent() {
   const isDesktop = useDesktopViewport();
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center pt-28 pb-16 overflow-hidden">
+    <section className="relative min-h-[100dvh] flex items-center pt-20 pb-16 sm:pt-28 overflow-hidden">
       {/* Premium Cinematic Background - Dynamic Mesh Gradient */}
       <div className="absolute inset-0 bg-background z-0">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] opacity-60 translate-x-1/3 -translate-y-1/4 z-0 pointer-events-none animate-pulse duration-10000"></div>
@@ -39,16 +39,16 @@ export function HeroContent() {
       <div className="container mx-auto px-4 relative z-10 h-full flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center h-full">
           {/* Left Content - Typography & CTA */}
-          <div className="max-w-2xl text-center lg:text-left mx-auto lg:mx-0 pt-8 lg:pt-0">
+          <div className="max-w-2xl text-center lg:text-left mx-auto lg:mx-0 pt-4 sm:pt-8 lg:pt-0">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-8 backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8 backdrop-blur-md">
                 <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.8)]"></span>
                 Davetiye, LCV ve QR anıları tek bağlantıda
               </div>
             </div>
 
             <div>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.08]">
+              <h1 className="text-[2.6rem] sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-5 sm:mb-6 leading-[1.08]">
                 Davetiyenizi gönderin. <br className="hidden lg:block" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-primary/50 drop-shadow-sm">
                   Tüm anıları
@@ -58,7 +58,7 @@ export function HeroContent() {
             </div>
 
             <div>
-              <p className="text-lg md:text-xl text-foreground/90 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+              <p className="text-base sm:text-lg md:text-xl text-foreground/90 mb-7 sm:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
                 Düğünden önce davetiyenizi paylaşın ve LCV yanıtlarını yönetin. Düğün günü
                 misafirlerinizin fotoğraf ve videolarını uygulama gerektirmeden aynı özel galeride
                 biriktirin.
@@ -126,7 +126,7 @@ export function HeroContent() {
             )}
 
             {/* The floating feature chips will be placed globally in ProductExperience or here, but let's put them here with absolute positioning so they scroll with Hero */}
-            <div className="absolute top-[20%] -right-8 xl:-right-16 z-20 cursor-default">
+            <div className="absolute top-[20%] -right-8 xl:-right-16 z-40 cursor-default">
               <div className="bg-background/80 border border-border/50 shadow-2xl rounded-2xl p-3 flex items-center gap-3 backdrop-blur-xl hover:scale-105 transition-transform">
                 <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center text-green-600 dark:text-green-400">
                   <svg
@@ -150,7 +150,7 @@ export function HeroContent() {
               </div>
             </div>
 
-            <div className="absolute bottom-[25%] -left-8 xl:-left-16 z-20 cursor-default">
+            <div className="absolute bottom-[25%] -left-8 xl:-left-16 z-40 cursor-default">
               <div className="bg-background/80 border border-border/50 shadow-2xl rounded-2xl p-3 flex items-center gap-3 backdrop-blur-xl hover:scale-105 transition-transform">
                 <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-600 dark:text-blue-400">
                   <svg

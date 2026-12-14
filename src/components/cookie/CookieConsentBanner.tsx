@@ -35,14 +35,14 @@ export function CookieConsentBanner() {
 
   return (
     <div
-      className="fixed bottom-3 left-3 right-3 z-50 animate-in fade-in slide-in-from-bottom-5 duration-500 md:bottom-5 md:left-5 md:right-auto md:max-w-sm"
+      className="fixed bottom-2 left-2 right-2 z-50 animate-in fade-in slide-in-from-bottom-5 duration-500 md:bottom-5 md:left-5 md:right-auto md:max-w-sm"
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
     >
-      <div className="rounded-2xl border border-white/15 bg-[#0E1220]/95 p-4 text-white shadow-2xl backdrop-blur-xl">
+      <div className="rounded-2xl border border-white/15 bg-[#0E1220]/95 p-3 sm:p-4 text-white shadow-2xl backdrop-blur-xl">
         <div className="flex items-start gap-3">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400">
+          <div className="hidden sm:flex size-8 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400">
             <Shield className="size-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -120,7 +120,7 @@ export function CookieConsentBanner() {
           </div>
         )}
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-2 sm:mt-3 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}

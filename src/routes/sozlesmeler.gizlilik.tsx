@@ -35,7 +35,7 @@ function GizlilikPage() {
           <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">
             1. Hangi Verileri Topluyoruz?
           </h3>
-          <p>
+          <div className="my-5">
             Hizmetlerimizi kullandığınızda şu verileri toplayabiliriz:
             <ul className="list-disc pl-5 mt-2 space-y-1">
               <li>Kimlik Bilgileri: Ad, Soyad.</li>
@@ -54,12 +54,12 @@ function GizlilikPage() {
                 verileriniz tarafımızca saklanmaz.
               </li>
             </ul>
-          </p>
+          </div>
 
           <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">
             2. Verileri Hangi Amaçla İşliyoruz?
           </h3>
-          <p>
+          <div className="my-5">
             Kişisel verilerinizi şu amaçlarla işliyoruz:
             <ul className="list-disc pl-5 mt-2 space-y-1">
               <li>
@@ -70,7 +70,7 @@ function GizlilikPage() {
               <li>Talep, öneri ve şikayetlerin alınması ve çözümlenmesi,</li>
               <li>Yasal yükümlülüklerimizin yerine getirilmesi.</li>
             </ul>
-          </p>
+          </div>
 
           <h3 className="text-xl font-semibold text-foreground mt-8 mb-4">3. Verilerin Aktarımı</h3>
           <p>
