@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import type { AdminSupportTicket } from "./types";
 import { logAdminAction } from "./audit.api";
 
@@ -12,10 +13,10 @@ export async function getAdminSupportTickets(options?: {
     .order("created_at", { ascending: false });
 
   if (options?.status && options.status !== "all") {
-    query = query.eq("status", options.status as any);
+    query = query.eq("status", options.status as AdminSupportTicket["status"]);
   }
   if (options?.priority && options.priority !== "all") {
-    query = query.eq("priority", options.priority as any);
+    query = query.eq("priority", options.priority as AdminSupportTicket["priority"]);
   }
 
   const { data, error } = await query;
@@ -33,8 +34,8 @@ export async function getAdminSupportTickets(options?: {
     subject: row.subject,
     message: row.message,
     invitationId: row.invitation_id,
-    priority: row.priority as any,
-    status: row.status as any,
+    priority: row.priority,
+    status: row.status,
     adminNotes: row.admin_notes,
     lastRespondedAt: row.last_responded_at,
     createdAt: row.created_at,
@@ -51,7 +52,7 @@ export async function updateSupportTicket(
     adminNotes?: string | null;
   },
 ) {
-  const payload: any = {
+  const payload: TablesUpdate<"support_tickets"> = {
     updated_at: new Date().toISOString(),
   };
 
@@ -59,7 +60,8 @@ export async function updateSupportTicket(
   if (updates.priority !== undefined) payload.priority = updates.priority;
   if (updates.adminNotes !== undefined) payload.admin_notes = updates.adminNotes;
 
-  const { data, error } = await (supabase.from("support_tickets") as any)
+  const { data, error } = await supabase
+    .from("support_tickets")
     .update(payload)
     .eq("id", ticketId)
     .select()
@@ -81,7 +83,8 @@ export async function createSupportTicket(params: {
 }) {
   const { data: authData } = await supabase.auth.getUser();
 
-  const { data, error } = await (supabase.from("support_tickets") as any)
+  const { data, error } = await supabase
+    .from("support_tickets")
     .insert({
       user_id: authData?.user?.id ?? null,
       name: params.name.trim(),

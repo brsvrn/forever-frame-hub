@@ -88,7 +88,10 @@ function PaymentRoute() {
               eventId: res.merchant_oid ? `mw_checkout_${res.merchant_oid}` : undefined,
             });
           }
-        } else if ((res as any).alreadyPaid || res.error?.includes("ödeme zaten tamamlanmış")) {
+        } else if (
+          ("alreadyPaid" in res && res.alreadyPaid) ||
+          res.error?.includes("ödeme zaten tamamlanmış")
+        ) {
           setAlreadyPaid(invitationId);
           setTimeout(() => {
             window.location.href = `/panel/${invitationId}`;
@@ -146,8 +149,8 @@ function PaymentRoute() {
       } else {
         toast.error(result.message);
       }
-    } catch (err: any) {
-      toast.error(err.message || "Kod uygulanamadı.");
+    } catch (err) {
+      toast.error((err instanceof Error && err.message) || "Kod uygulanamadı.");
     } finally {
       setRedeemingCode(false);
     }

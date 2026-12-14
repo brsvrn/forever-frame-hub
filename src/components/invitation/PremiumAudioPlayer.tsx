@@ -5,9 +5,39 @@ import type { ThemeConfig } from "@/lib/theme-engine";
 import { extractYouTubeVideoId } from "@/lib/music-library";
 import { trackMusicPlay } from "@/lib/analytics/analytics";
 
+/** Minimal subset of the YouTube IFrame Player API used by this component. */
+interface YouTubePlayer {
+  playVideo(): void;
+  pauseVideo(): void;
+  mute(): void;
+  unMute(): void;
+  setVolume(volume: number): void;
+  destroy(): void;
+}
+
+interface YouTubePlayerEvent {
+  target: YouTubePlayer;
+  data: number;
+}
+
+interface YouTubePlayerOptions {
+  height?: string;
+  width?: string;
+  videoId?: string;
+  playerVars?: Record<string, string | number | undefined>;
+  events?: {
+    onReady?: (event: YouTubePlayerEvent) => void;
+    onStateChange?: (event: YouTubePlayerEvent) => void;
+    onError?: (event: YouTubePlayerEvent) => void;
+  };
+}
+
 declare global {
   interface Window {
-    YT?: any;
+    YT?: {
+      Player: new (elementId: string, options: YouTubePlayerOptions) => YouTubePlayer;
+    };
+    webkitAudioContext?: typeof AudioContext;
     onYouTubeIframeAPIReady?: () => void;
     __ytApiLoadingPromise?: Promise<void>;
     __MW_PLAY_AUDIO__?: () => void;
@@ -42,7 +72,7 @@ function loadYouTubeIframeApi(): Promise<void> {
 /** Unlock Web Audio Context for iOS Safari / Android Chrome on user gestures */
 function unlockAudioContext() {
   try {
-    const ACtx = window.AudioContext || (window as any).webkitAudioContext;
+    const ACtx = window.AudioContext || window.webkitAudioContext;
     if (!ACtx) return;
     const ctx = new ACtx();
     const buf = ctx.createBuffer(1, 1, 22050);
@@ -88,7 +118,7 @@ export function PremiumAudioPlayer({
   const [isMuted, setIsMuted] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const ytPlayerRef = useRef<any>(null);
+  const ytPlayerRef = useRef<YouTubePlayer | null>(null);
   const ytContainerId = useRef(`yt-audio-${Math.random().toString(36).slice(2, 9)}`);
   const ytReadyRef = useRef(false);
 
@@ -205,7 +235,7 @@ export function PremiumAudioPlayer({
             modestbranding: 1,
           },
           events: {
-            onReady: (event: any) => {
+            onReady: (event) => {
               if (!isMounted) return;
               ytReadyRef.current = true;
               applyAudioLevels(isMutedRef.current);
@@ -220,7 +250,7 @@ export function PremiumAudioPlayer({
                 }
               }
             },
-            onStateChange: (event: any) => {
+            onStateChange: (event) => {
               if (!isMounted) return;
               // 1 = playing, 2 = paused, 3 = buffering, 0 = ended
               if (event.data === 1) {
@@ -239,7 +269,7 @@ export function PremiumAudioPlayer({
                 }
               }
             },
-            onError: (err: any) => {
+            onError: (err) => {
               console.warn("YouTube player error, switching to fallback:", err);
               if (!isMounted) return;
               triggerFallbackToThemeTrack();
@@ -377,8 +407,9 @@ export function PremiumAudioPlayer({
         setIsPlaying(true);
         trackMusicPlay(customTitle || theme.music.title);
         return true;
-      } catch (err: any) {
-        if (err?.name !== "AbortError" && err?.name !== "NotAllowedError") {
+      } catch (err) {
+        const errName = err instanceof Error ? err.name : undefined;
+        if (errName !== "AbortError" && errName !== "NotAllowedError") {
           console.warn("Direct audio playback error:", err);
           if (activeDirectUrl !== theme.music.defaultTrack) {
             triggerFallbackToThemeTrack();

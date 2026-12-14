@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import type { AdminAuditLog } from "./types";
 
 export async function logAdminAction(
@@ -6,7 +7,7 @@ export async function logAdminAction(
   action: string,
   targetType: string,
   targetId: string,
-  details: Record<string, any> = {},
+  details: Json = {},
 ) {
   try {
     const { data: userData } = await supabase.auth.getUser();
@@ -37,12 +38,12 @@ export async function getAdminAuditLogs(limit = 100): Promise<AdminAuditLog[]> {
 
   return (data || []).map((row) => ({
     id: row.id,
-    adminId: (row as any).admin_id,
+    adminId: row.admin_id,
     adminEmail: row.admin_email,
     action: row.action,
     targetType: row.target_type,
     targetId: row.target_id,
-    details: (row.details as Record<string, any>) || {},
+    details: (row.details as Record<string, unknown> | null) || {},
     createdAt: row.created_at,
   }));
 }

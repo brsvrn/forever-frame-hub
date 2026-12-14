@@ -27,7 +27,7 @@ export async function getAdminDashboardStats(): Promise<AdminStats> {
     let todayCreatedEvents = 0;
     let totalMediaStorageBytes = 0;
 
-    (events || []).forEach((ev: any) => {
+    (events || []).forEach((ev) => {
       if (ev.deleted_at) return;
       if (!ev.is_published) draftEvents++;
       else publishedEvents++;
@@ -73,7 +73,7 @@ export async function getAdminDashboardStats(): Promise<AdminStats> {
 
       if (isTest) {
         testOrdersCount++;
-        if (tx.status === "success" || (tx.status as any) === "paid") {
+        if (tx.status === "success" || tx.status === "paid") {
           testRevenue += valInTL;
         }
         return;
@@ -81,7 +81,7 @@ export async function getAdminDashboardStats(): Promise<AdminStats> {
 
       // Real production orders only
       totalOrders++;
-      const isPaid = tx.status === "success" || (tx.status as any) === "paid";
+      const isPaid = tx.status === "success" || tx.status === "paid";
       if (isPaid) {
         paidOrders++;
         totalRevenue += valInTL;

@@ -1,8 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
-import type { Json } from "@/integrations/supabase/types";
+import type { User } from "@supabase/supabase-js";
+import type { Json, TablesUpdate } from "@/integrations/supabase/types";
 import type { AdminOrderSummary, AdminUserSummary } from "./types";
+
+function metadataString(metadata: unknown, key: string): string | undefined {
+  if (!metadata || typeof metadata !== "object") return undefined;
+  const value = (metadata as Record<string, unknown>)[key];
+  return typeof value === "string" ? value : undefined;
+}
 
 async function authorizeAdmin(mutation = false) {
   const request = getRequest();
@@ -76,7 +83,7 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
 
       // Collect user profiles and auth emails
       const userIds = Array.from(
-        new Set((rows || []).map((r: any) => r.user_id).filter(Boolean)),
+        new Set((rows || []).map((r) => r.user_id).filter(Boolean)),
       ) as string[];
       const userMap: Record<string, { email?: string; full_name?: string }> = {};
 
@@ -87,7 +94,9 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
             if (userIds.includes(u.id)) {
               userMap[u.id] = {
                 email: u.email,
-                full_name: (u.user_metadata as any)?.full_name || (u.user_metadata as any)?.name,
+                full_name:
+                  metadataString(u.user_metadata, "full_name") ||
+                  metadataString(u.user_metadata, "name"),
               };
             }
           });
@@ -101,11 +110,11 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
             .select("id, full_name, avatar_url")
             .in("id", userIds);
 
-          (profiles || []).forEach((p: any) => {
+          (profiles || []).forEach((p) => {
             if (userMap[p.id]) {
               userMap[p.id].full_name = p.full_name || userMap[p.id].full_name;
             } else {
-              userMap[p.id] = { full_name: p.full_name };
+              userMap[p.id] = { full_name: p.full_name ?? undefined };
             }
           });
         } catch (err) {
@@ -115,7 +124,7 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
 
       // Collect invitation info
       const invitationIds = Array.from(
-        new Set((rows || []).map((r: any) => r.invitation_id).filter(Boolean)),
+        new Set((rows || []).map((r) => r.invitation_id).filter(Boolean)),
       ) as string[];
       const invMap: Record<string, { slug: string; partners: string }> = {};
 
@@ -126,7 +135,7 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
             .select("id, slug, partner_one, partner_two")
             .in("id", invitationIds);
 
-          (invitations || []).forEach((inv: any) => {
+          (invitations || []).forEach((inv) => {
             invMap[inv.id] = {
               slug: inv.slug,
               partners: `${inv.partner_one || ""} & ${inv.partner_two || ""}`.trim(),
@@ -137,7 +146,7 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
         }
       }
 
-      const list: AdminOrderSummary[] = (rows || []).map((r: any) => {
+      const list: AdminOrderSummary[] = (rows || []).map((r) => {
         const userProfile = userMap[r.user_id];
         const invInfo = r.invitation_id ? invMap[r.invitation_id] : undefined;
         const isTestOrder = r.is_test_order === true;
@@ -154,9 +163,9 @@ export const getAdminOrdersServer = createServerFn({ method: "GET" })
           packageType: r.package_type || "standard",
           amount: Number(r.amount) || 0,
           currency: r.currency || "TL",
-          status: (r.status as any) || "pending",
+          status: (r.status as AdminOrderSummary["status"]) || "pending",
           isTestOrder,
-          refundStatus: (r.refund_status as any) || "none",
+          refundStatus: (r.refund_status as AdminOrderSummary["refundStatus"]) || "none",
           adminNotes: r.admin_notes || undefined,
           createdAt: r.created_at || new Date().toISOString(),
           updatedAt: r.updated_at || r.created_at || new Date().toISOString(),
@@ -272,13 +281,14 @@ export const updateOrderAdminNotesServer = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { user } = await authorizeAdmin(true);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const payload: Record<string, any> = {
+    const payload: TablesUpdate<"transactions"> = {
       updated_at: new Date().toISOString(),
     };
     if (data.notes !== undefined) payload.admin_notes = data.notes;
     if (data.refundStatus !== undefined) payload.refund_status = data.refundStatus;
 
-    const { data: result, error } = await (supabaseAdmin.from("transactions") as any)
+    const { data: result, error } = await supabaseAdmin
+      .from("transactions")
       .update(payload)
       .eq("id", data.orderId)
       .select()
@@ -303,7 +313,7 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
       // 1. Fetch auth users
-      let authUsers: any[] = [];
+      let authUsers: User[] = [];
       try {
         const { data: usersData } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
         authUsers = usersData?.users || [];
@@ -323,12 +333,12 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
         .select("user_id, role")
         .eq("role", "admin");
 
-      const adminSet = new Set((roles || []).map((r: any) => r.user_id));
+      const adminSet = new Set((roles || []).map((r) => r.user_id));
 
       // 4. Fetch invitation counts
       const { data: invitations } = await supabaseAdmin.from("invitations").select("user_id, id");
       const eventCountMap: Record<string, number> = {};
-      (invitations || []).forEach((inv: any) => {
+      (invitations || []).forEach((inv) => {
         if (inv.user_id) eventCountMap[inv.user_id] = (eventCountMap[inv.user_id] || 0) + 1;
       });
 
@@ -339,7 +349,7 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
       const orderCountMap: Record<string, number> = {};
       const spentMap: Record<string, number> = {};
 
-      (transactions || []).forEach((tx: any) => {
+      (transactions || []).forEach((tx) => {
         if (tx.user_id) {
           orderCountMap[tx.user_id] = (orderCountMap[tx.user_id] || 0) + 1;
           if (tx.status === "success" || tx.status === "paid") {
@@ -358,10 +368,10 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
           id: u.id,
           email: u.email || "kullanici@memorywedding.com",
           fullName:
-            (u.user_metadata as any)?.full_name ||
-            (u.user_metadata as any)?.name ||
+            metadataString(u.user_metadata, "full_name") ||
+            metadataString(u.user_metadata, "name") ||
             "İsimsiz Kullanıcı",
-          avatarUrl: (u.user_metadata as any)?.avatar_url,
+          avatarUrl: metadataString(u.user_metadata, "avatar_url") ?? null,
           role: adminSet.has(u.id) ? "admin" : "user",
           isActive: true,
           createdAt: u.created_at,
@@ -372,7 +382,7 @@ export const getAdminUsersServer = createServerFn({ method: "GET" }).handler(
         });
       });
 
-      (profiles || []).forEach((p: any) => {
+      (profiles || []).forEach((p) => {
         const existing = userMap.get(p.id);
         if (existing) {
           if (p.full_name) existing.fullName = p.full_name;
@@ -414,7 +424,7 @@ export const setAdminRoleServer = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { user } = await authorizeAdmin(true);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: result, error } = await (supabaseAdmin as any).rpc("set_admin_role_atomic", {
+    const { data: result, error } = await supabaseAdmin.rpc("set_admin_role_atomic", {
       p_actor_user_id: user.id,
       p_actor_email: user.email || null,
       p_target_user_id: data.targetUserId,
@@ -422,6 +432,7 @@ export const setAdminRoleServer = createServerFn({ method: "POST" })
       p_grant_admin: data.grantAdmin,
     });
     if (error) throw error;
-    if (result?.success !== true) throw new Error(result?.error || "Rol güncellenemedi.");
+    const outcome = result as { success?: boolean; error?: string } | null;
+    if (outcome?.success !== true) throw new Error(outcome?.error || "Rol güncellenemedi.");
     return { success: true };
   });

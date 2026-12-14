@@ -28,8 +28,8 @@ export function AdminSupportTicketsManager({ adminEmail }: AdminSupportTicketsMa
   const [savingTicket, setSavingTicket] = useState(false);
 
   // Edit fields
-  const [status, setStatus] = useState<any>("new");
-  const [priority, setPriority] = useState<any>("normal");
+  const [status, setStatus] = useState<AdminSupportTicket["status"]>("new");
+  const [priority, setPriority] = useState<AdminSupportTicket["priority"]>("normal");
   const [adminNotes, setAdminNotes] = useState("");
 
   const loadTickets = async () => {
@@ -215,7 +215,7 @@ export function AdminSupportTicketsManager({ adminEmail }: AdminSupportTicketsMa
                 <span className="font-medium text-xs text-foreground block">Durum:</span>
                 <select
                   value={status}
-                  onChange={(e) => setStatus(e.target.value)}
+                  onChange={(e) => setStatus(e.target.value as AdminSupportTicket["status"])}
                   className="w-full px-3 py-2 bg-surface border border-border rounded-xl text-xs text-foreground focus:outline-none focus:border-gold/50"
                 >
                   <option value="new">Yeni</option>
@@ -230,7 +230,7 @@ export function AdminSupportTicketsManager({ adminEmail }: AdminSupportTicketsMa
                 <span className="font-medium text-xs text-foreground block">Öncelik:</span>
                 <select
                   value={priority}
-                  onChange={(e) => setPriority(e.target.value)}
+                  onChange={(e) => setPriority(e.target.value as AdminSupportTicket["priority"])}
                   className="w-full px-3 py-2 bg-surface border border-border rounded-xl text-xs text-foreground focus:outline-none focus:border-gold/50"
                 >
                   <option value="low">Düşük</option>

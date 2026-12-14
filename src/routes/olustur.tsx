@@ -286,7 +286,7 @@ function BuilderPage() {
         setEditingId(row.id);
         setSavedInvitation(row);
         setIsPublished(row.is_published);
-        setIsPaid((row as any).is_paid || false);
+        setIsPaid(row.is_paid || false);
       }
       if (active) setLoadingExisting(false);
     })().catch(() => {
@@ -390,7 +390,7 @@ function BuilderPage() {
           isPaid ? nextPublished : false,
           editingId,
         );
-        const actualPaid = isPaid || Boolean((saved as any).is_paid);
+        const actualPaid = isPaid || Boolean(saved.is_paid);
         setIsPaid(actualPaid);
         setEditingId(saved.id);
         setSavedInvitation(saved);
@@ -440,7 +440,7 @@ function BuilderPage() {
           const saved = await saveInvitation(draft, session.user.id, isPublished, editingId);
           setEditingId(saved.id);
           setSavedInvitation(saved);
-          if ((saved as any).is_paid) {
+          if (saved.is_paid) {
             setIsPaid(true);
           }
           try {

@@ -155,7 +155,7 @@ export interface AdminAuditLog {
   action: string;
   targetType: string;
   targetId?: string | null;
-  details: Record<string, any>;
+  details: Record<string, unknown>;
   createdAt: string;
 }
 

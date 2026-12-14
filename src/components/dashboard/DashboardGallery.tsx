@@ -327,7 +327,7 @@ export function DashboardGallery({ invitation }: { invitation: InvitationRow }) 
           ].map((f) => (
             <button
               key={f.id}
-              onClick={() => setFilter(f.id as any)}
+              onClick={() => setFilter(f.id as typeof filter)}
               className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer ${
                 filter === f.id
                   ? "bg-accent/10 text-foreground font-medium"

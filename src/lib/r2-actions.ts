@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
-import { DeleteObjectsCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectsCommand, GetObjectCommand, type S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { z } from "zod";
 
@@ -122,7 +122,7 @@ export const getBatchGuestUploadViewUrls = createServerFn({ method: "POST" })
     const isPublicGallery = memory?.gallery_visibility !== "private";
     let checkedPermission = false;
 
-    let r2Client: any = null;
+    let r2Client: S3Client | null = null;
     let r2Bucket: string = "";
     const urls: Record<string, string> = {};
 

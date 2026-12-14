@@ -63,7 +63,7 @@ export function InvitationIntro({
 
     try {
       // Unlock Web Audio Context synchronously inside the user gesture handler
-      const ACtx = window.AudioContext || (window as any).webkitAudioContext;
+      const ACtx = window.AudioContext || window.webkitAudioContext;
       if (ACtx) {
         try {
           const ctx = new ACtx();
@@ -80,8 +80,8 @@ export function InvitationIntro({
       }
 
       // Trigger global audio player if ready
-      if (typeof (window as any).__MW_PLAY_AUDIO__ === "function") {
-        (window as any).__MW_PLAY_AUDIO__();
+      if (typeof window.__MW_PLAY_AUDIO__ === "function") {
+        window.__MW_PLAY_AUDIO__();
       }
 
       window.dispatchEvent(new CustomEvent("memorywedding:user-opened-invitation"));

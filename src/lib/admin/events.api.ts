@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import type { AdminEventSummary } from "./types";
 import { logAdminAction } from "./audit.api";
 
@@ -33,7 +34,7 @@ export async function getAdminEvents(options?: {
     }
 
     // Fetch user profiles map safely
-    const userIds = Array.from(new Set((rows || []).map((r: any) => r.user_id).filter(Boolean)));
+    const userIds = Array.from(new Set((rows || []).map((r) => r.user_id).filter(Boolean)));
     const userMap: Record<string, { email?: string; full_name?: string }> = {};
 
     if (userIds.length > 0) {
@@ -43,7 +44,7 @@ export async function getAdminEvents(options?: {
           .select("id, full_name, avatar_url")
           .in("id", userIds);
 
-        (profiles || []).forEach((p: any) => {
+        (profiles || []).forEach((p) => {
           userMap[p.id] = { full_name: p.full_name ?? undefined };
         });
       } catch (err) {
@@ -52,7 +53,7 @@ export async function getAdminEvents(options?: {
     }
 
     // Fetch media counts per invitation (WITHOUT querying file_url or media contents, strictly metadata-only)
-    const invitationIds = (rows || []).map((r: any) => r.id);
+    const invitationIds = (rows || []).map((r) => r.id);
     const mediaCountMap: Record<string, { photos: number; videos: number }> = {};
 
     if (invitationIds.length > 0) {
@@ -62,7 +63,7 @@ export async function getAdminEvents(options?: {
           .select("invitation_id, file_type")
           .in("invitation_id", invitationIds);
 
-        (uploads || []).forEach((u: any) => {
+        (uploads || []).forEach((u) => {
           if (!mediaCountMap[u.invitation_id]) {
             mediaCountMap[u.invitation_id] = { photos: 0, videos: 0 };
           }
@@ -77,7 +78,7 @@ export async function getAdminEvents(options?: {
       }
     }
 
-    const list: AdminEventSummary[] = (rows || []).map((row: any) => {
+    const list: AdminEventSummary[] = (rows || []).map((row) => {
       const now = new Date();
       const eventDate = row.event_date ? new Date(row.event_date) : null;
 
@@ -157,7 +158,7 @@ export async function updateEventLifecycleDates(
     isPublished?: boolean;
   },
 ) {
-  const payload: any = {
+  const payload: TablesUpdate<"invitations"> = {
     updated_at: new Date().toISOString(),
   };
 
@@ -170,7 +171,8 @@ export async function updateEventLifecycleDates(
   if (updates.isPaid !== undefined) payload.is_paid = updates.isPaid;
   if (updates.isPublished !== undefined) payload.is_published = updates.isPublished;
 
-  const { data, error } = await (supabase.from("invitations") as any)
+  const { data, error } = await supabase
+    .from("invitations")
     .update(payload)
     .eq("id", eventId)
     .select()
@@ -183,13 +185,14 @@ export async function updateEventLifecycleDates(
 }
 
 export async function softDeleteEvent(adminEmail: string, eventId: string) {
-  const payload: any = {
+  const payload: TablesUpdate<"invitations"> = {
     deleted_at: new Date().toISOString(),
     is_published: false,
     updated_at: new Date().toISOString(),
   };
 
-  const { data, error } = await (supabase.from("invitations") as any)
+  const { data, error } = await supabase
+    .from("invitations")
     .update(payload)
     .eq("id", eventId)
     .select()
@@ -202,12 +205,13 @@ export async function softDeleteEvent(adminEmail: string, eventId: string) {
 }
 
 export async function restoreEvent(adminEmail: string, eventId: string) {
-  const payload: any = {
+  const payload: TablesUpdate<"invitations"> = {
     deleted_at: null,
     updated_at: new Date().toISOString(),
   };
 
-  const { data, error } = await (supabase.from("invitations") as any)
+  const { data, error } = await supabase
+    .from("invitations")
     .update(payload)
     .eq("id", eventId)
     .select()

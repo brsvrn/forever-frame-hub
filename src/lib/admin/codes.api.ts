@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesInsert } from "@/integrations/supabase/types";
 import type { AdminAccessCode, AccessCodeType } from "./types";
 import { logAdminAction } from "./audit.api";
 
@@ -34,7 +35,7 @@ export async function getAdminAccessCodes(): Promise<AdminAccessCode[]> {
     throw error;
   }
 
-  return (data || []).map((row: any) => ({
+  return (data || []).map((row) => ({
     id: row.id,
     codeLabel: row.code_label,
     codePrefix: row.code_label ? row.code_label.slice(0, 4) + "..." : undefined,
@@ -81,7 +82,7 @@ export async function createAdminAccessCode(
   const codeLabel = normalizedRaw;
   const dbCodeType = params.codeType === "timed" ? "time_limited" : params.codeType;
 
-  const payload: any = {
+  const payload: TablesInsert<"access_codes"> = {
     code_hash: codeHash,
     code_label: codeLabel,
     code_type: dbCodeType,
@@ -97,10 +98,7 @@ export async function createAdminAccessCode(
     created_by: adminEmail,
   };
 
-  const { data, error } = await (supabase.from("access_codes") as any)
-    .insert(payload)
-    .select()
-    .single();
+  const { data, error } = await supabase.from("access_codes").insert(payload).select().single();
 
   if (error) throw error;
 
