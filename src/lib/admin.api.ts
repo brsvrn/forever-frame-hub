@@ -1,12 +1,23 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
+
+export type PackagePayload = {
+  name: string;
+  description?: string | null;
+  price: number;
+  features?: Json;
+  limits?: Json;
+  storage?: Json;
+  retention?: Json;
+};
 
 // === Audit Logging ===
 export async function logAdminAction(
   adminEmail: string,
   action: string,
-  targetType: "package" | "theme",
+  targetType: "package" | "theme" | "system_settings",
   targetId: string,
-  details: any = {},
+  details: Json = {},
 ) {
   try {
     await supabase.from("admin_audit_logs").insert({
@@ -52,7 +63,7 @@ export async function getPackages(includeDeleted = false) {
   return data;
 }
 
-export async function createPackage(adminEmail: string, payload: any) {
+export async function createPackage(adminEmail: string, payload: PackagePayload) {
   // payload: name, description, price, features, limits, storage, retention
   const { data, error } = await supabase
     .from("packages")
@@ -78,7 +89,7 @@ export async function createPackage(adminEmail: string, payload: any) {
 export async function updatePackage(
   adminEmail: string,
   id: string,
-  payload: any,
+  payload: PackagePayload,
   oldPrice?: number,
 ) {
   const { data, error } = await supabase
@@ -147,14 +158,14 @@ export async function getThemes(includeDeleted = false) {
   return data;
 }
 
-export async function createTheme(adminEmail: string, payload: any) {
+export async function createTheme(adminEmail: string, payload: TablesInsert<"themes">) {
   const { data, error } = await supabase.from("themes").insert(payload).select().single();
   if (error) throw error;
   await logAdminAction(adminEmail, "create", "theme", data.id, payload);
   return data;
 }
 
-export async function updateTheme(adminEmail: string, id: string, payload: any) {
+export async function updateTheme(adminEmail: string, id: string, payload: TablesUpdate<"themes">) {
   const { data, error } = await supabase
     .from("themes")
     .update(payload)
@@ -222,7 +233,10 @@ export async function getSystemSettings() {
   );
 }
 
-export async function updateSystemSettings(adminEmail: string, payload: any) {
+export async function updateSystemSettings(
+  adminEmail: string,
+  payload: TablesUpdate<"system_settings">,
+) {
   // Check if a row exists
   const { data: existing, error: checkError } = await supabase
     .from("system_settings")
@@ -251,6 +265,6 @@ export async function updateSystemSettings(adminEmail: string, payload: any) {
     result = data;
   }
 
-  await logAdminAction(adminEmail, "update", "system_settings" as any, result.id, payload);
+  await logAdminAction(adminEmail, "update", "system_settings", result.id, payload);
   return result;
 }

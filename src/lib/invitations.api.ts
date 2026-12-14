@@ -27,7 +27,7 @@ export function rowToDraft(row: InvitationRow): InvitationDraft {
     packageId: row.package_id ?? "",
     theme: (row.theme as InviteThemeId) ?? emptyDraft.theme,
     themeCustomization: extractThemeCustomization(row.custom_sections),
-    category: (row.event_type as any) ?? emptyDraft.category,
+    category: (row.event_type as InvitationDraft["category"]) ?? emptyDraft.category,
     partnerOne: row.partner_one ?? "",
     partnerTwo: row.partner_two ?? "",
     headline: row.headline ?? "",
@@ -43,10 +43,10 @@ export function rowToDraft(row: InvitationRow): InvitationDraft {
     galleryImages: extractInvitationGallery(row.custom_sections),
     rsvpLabel: row.rsvp_label ?? "",
     slug: row.slug,
-    eventProgram: (row.event_program as any[]) ?? [],
-    ourStory: (row.our_story as any[]) ?? [],
-    familyInfo: (row.family_info as any) ?? {},
-    customSections: (row.custom_sections as any[]) ?? [],
+    eventProgram: (row.event_program as InvitationDraft["eventProgram"] | null) ?? [],
+    ourStory: (row.our_story as InvitationDraft["ourStory"] | null) ?? [],
+    familyInfo: (row.family_info as InvitationDraft["familyInfo"] | null) ?? {},
+    customSections: (row.custom_sections as unknown[] | null) ?? [],
   };
 }
 

@@ -61,12 +61,10 @@ export const ANALYTICS_CONFIG = {
 
 function isDebugMode(): boolean {
   if (typeof window === "undefined") return false;
-  return (
-    window.location.search.includes("debug_analytics=1") || (import.meta as any).env?.DEV === true
-  );
+  return window.location.search.includes("debug_analytics=1") || import.meta.env?.DEV === true;
 }
 
-function logDebug(eventName: string, data: any) {
+function logDebug(eventName: string, data: unknown) {
   if (isDebugMode()) {
     console.log(
       `%c[Analytics Event] ${eventName}`,
@@ -91,21 +89,21 @@ export function trackPageView(url: string, title?: string) {
   logDebug("page_view", eventData);
 
   // GTM DataLayer
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "page_view",
       ...eventData,
     });
   }
 
   // GA4
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "page_view", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "page_view", eventData);
   }
 
   // Meta Pixel
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq("track", "PageView");
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "PageView");
   }
 }
 
@@ -123,16 +121,16 @@ export function trackViewDemo(demoId: string, demoTitle: string) {
   logDebug("view_demo", eventData);
 
   // GTM
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "view_demo",
       ...eventData,
     });
   }
 
   // GA4
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "view_item", {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "view_item", {
       items: [
         {
           item_id: demoId,
@@ -144,8 +142,8 @@ export function trackViewDemo(demoId: string, demoTitle: string) {
   }
 
   // Meta Pixel
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq("track", "ViewContent", {
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "ViewContent", {
       content_name: demoTitle,
       content_ids: [demoId],
       content_type: "product",
@@ -165,15 +163,15 @@ export function trackMarketingCta(location: string, action: MarketingCtaAction) 
 
   logDebug("marketing_cta_click", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "marketing_cta_click",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "marketing_cta_click", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "marketing_cta_click", eventData);
   }
 }
 
@@ -183,12 +181,12 @@ export function trackProductMoment(moment: "before" | "wedding_day" | "after") {
   const eventData = { product_moment: moment };
   logDebug("product_moment_view", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({ event: "product_moment_view", ...eventData });
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: "product_moment_view", ...eventData });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "product_moment_view", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "product_moment_view", eventData);
   }
 }
 
@@ -202,15 +200,15 @@ export function trackDemoStep(stepIndex: number, stepName: string) {
 
   logDebug("demo_step_view", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "demo_step_view",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "demo_step_view", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "demo_step_view", eventData);
   }
 }
 
@@ -223,15 +221,15 @@ export function trackDemoCompleted(demoId: string) {
 
   logDebug("demo_completed", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "demo_completed",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "demo_completed", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "demo_completed", eventData);
   }
 }
 
@@ -249,8 +247,8 @@ export function trackSelectItem(packageId: string, packageName: string, price: n
   logDebug("select_item", eventData);
 
   // GTM
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "select_item",
       ecommerce: {
         items: [
@@ -266,8 +264,8 @@ export function trackSelectItem(packageId: string, packageName: string, price: n
   }
 
   // GA4
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "select_item", {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "select_item", {
       items: [
         {
           item_id: packageId,
@@ -280,8 +278,8 @@ export function trackSelectItem(packageId: string, packageName: string, price: n
   }
 
   // Meta Pixel
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq("track", "ViewContent", {
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "ViewContent", {
       content_name: packageName,
       content_ids: [packageId],
       value: price,
@@ -317,8 +315,8 @@ export function trackBeginCheckout(payload: CheckoutPayload) {
   logDebug("begin_checkout", eventData);
 
   // GTM
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "begin_checkout",
       ecommerce: {
         currency,
@@ -337,8 +335,8 @@ export function trackBeginCheckout(payload: CheckoutPayload) {
   }
 
   // GA4
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "begin_checkout", {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "begin_checkout", {
       currency,
       value: payload.price,
       items: [
@@ -353,7 +351,7 @@ export function trackBeginCheckout(payload: CheckoutPayload) {
 
     // Google Ads Begin Checkout Conversion
     if (ANALYTICS_CONFIG.googleAdsId && ANALYTICS_CONFIG.googleAdsBeginCheckoutLabel) {
-      (window as any).gtag("event", "conversion", {
+      window.gtag("event", "conversion", {
         send_to: `${ANALYTICS_CONFIG.googleAdsId}/${ANALYTICS_CONFIG.googleAdsBeginCheckoutLabel}`,
         value: payload.price,
         currency,
@@ -362,8 +360,8 @@ export function trackBeginCheckout(payload: CheckoutPayload) {
   }
 
   // Meta Pixel with Deduplication eventID
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq(
+  if (typeof window.fbq === "function") {
+    window.fbq(
       "track",
       "InitiateCheckout",
       {
@@ -406,8 +404,8 @@ export function trackPurchase(payload: PurchasePayload) {
   logDebug("purchase", eventData);
 
   // GTM
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "purchase",
       ecommerce: {
         transaction_id: payload.transactionId,
@@ -427,8 +425,8 @@ export function trackPurchase(payload: PurchasePayload) {
   }
 
   // GA4 with unique transaction_id for GA4 deduplication
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "purchase", {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "purchase", {
       transaction_id: payload.transactionId,
       value: payload.value,
       currency,
@@ -444,7 +442,7 @@ export function trackPurchase(payload: PurchasePayload) {
 
     // Google Ads Purchase Conversion with transaction_id
     if (ANALYTICS_CONFIG.googleAdsId && ANALYTICS_CONFIG.googleAdsPurchaseLabel) {
-      (window as any).gtag("event", "conversion", {
+      window.gtag("event", "conversion", {
         send_to: `${ANALYTICS_CONFIG.googleAdsId}/${ANALYTICS_CONFIG.googleAdsPurchaseLabel}`,
         value: payload.value,
         currency,
@@ -454,8 +452,8 @@ export function trackPurchase(payload: PurchasePayload) {
   }
 
   // Meta Pixel with Deduplication eventID matching Server CAPI
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq(
+  if (typeof window.fbq === "function") {
+    window.fbq(
       "track",
       "Purchase",
       {
@@ -476,21 +474,21 @@ export function trackLead(leadSource: string) {
 
   logDebug("lead", { lead_source: leadSource });
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "generate_lead",
       lead_source: leadSource,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "generate_lead", {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", {
       lead_source: leadSource,
     });
   }
 
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq("track", "Lead", {
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Lead", {
       content_category: leadSource,
     });
   }
@@ -516,19 +514,19 @@ export function trackRsvpSubmit(payload: RsvpEventPayload) {
 
   logDebug("rsvp_submit", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "rsvp_submit",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "rsvp_submit", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "rsvp_submit", eventData);
   }
 
-  if (typeof (window as any).fbq === "function") {
-    (window as any).fbq("trackCustom", "RSVPSubmit", eventData);
+  if (typeof window.fbq === "function") {
+    window.fbq("trackCustom", "RSVPSubmit", eventData);
   }
 }
 
@@ -542,15 +540,15 @@ export function trackMusicPlay(title?: string) {
 
   logDebug("music_play", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "music_play",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "music_play", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "music_play", eventData);
   }
 }
 
@@ -564,15 +562,15 @@ export function trackMemoryUpload(itemCount: number) {
 
   logDebug("guest_memory_upload", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "guest_memory_upload",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "guest_memory_upload", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "guest_memory_upload", eventData);
   }
 }
 
@@ -586,14 +584,14 @@ export function trackShareClick(platform: "whatsapp" | "copy_link" | "qr" | "soc
 
   logDebug("share_invitation", eventData);
 
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "share_invitation",
       ...eventData,
     });
   }
 
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", "share_invitation", eventData);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "share_invitation", eventData);
   }
 }

@@ -17,18 +17,35 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { cn, getPackageDisplayName } from "@/lib/utils";
+import type { Tables } from "@/integrations/supabase/types";
+
+type PackageFeatures = Record<string, boolean>;
+type PackageLimits = { photoLimit?: number; videoLimit?: number };
+type PackageStorage = { maxGb?: number };
+type PackageRetention = { days?: number };
+type PackageWithUsage = Omit<
+  Tables<"packages">,
+  "features" | "limits" | "storage" | "retention"
+> & {
+  features: PackageFeatures | null;
+  limits: PackageLimits | null;
+  storage: PackageStorage | null;
+  retention: PackageRetention | null;
+  usageCount: number;
+};
+type PackageForm = { name: string; description: string; price: number };
 
 export function PackageManager({ adminEmail }: { adminEmail: string }) {
-  const [packages, setPackages] = useState<any[]>([]);
+  const [packages, setPackages] = useState<PackageWithUsage[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setModalOpen] = useState(false);
-  const [editingPkg, setEditingPkg] = useState<any>(null);
+  const [editingPkg, setEditingPkg] = useState<PackageWithUsage | null>(null);
 
-  const [formData, setFormData] = useState<any>({});
-  const [features, setFeatures] = useState<any>({});
-  const [limits, setLimits] = useState<any>({});
-  const [storage, setStorage] = useState<any>({});
-  const [retention, setRetention] = useState<any>({});
+  const [formData, setFormData] = useState<PackageForm>({ name: "", description: "", price: 0 });
+  const [features, setFeatures] = useState<PackageFeatures>({});
+  const [limits, setLimits] = useState<PackageLimits>({});
+  const [storage, setStorage] = useState<PackageStorage>({});
+  const [retention, setRetention] = useState<PackageRetention>({});
 
   const loadData = async () => {
     setLoading(true);
@@ -38,7 +55,7 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
       const pkgsWithUsage = await Promise.all(
         data.map(async (pkg) => {
           const usage = await getUsageCount("package", pkg.id);
-          return { ...pkg, usageCount: usage };
+          return { ...pkg, usageCount: usage } as PackageWithUsage;
         }),
       );
       setPackages(pkgsWithUsage);
@@ -53,7 +70,7 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
     loadData();
   }, []);
 
-  const handleOpenModal = (pkg: any = null) => {
+  const handleOpenModal = (pkg: PackageWithUsage | null = null) => {
     if (pkg) {
       setEditingPkg(pkg);
       setFormData({
@@ -106,7 +123,7 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
     }
   };
 
-  const handleArchive = async (pkg: any) => {
+  const handleArchive = async (pkg: PackageWithUsage) => {
     if (pkg.usageCount > 0) {
       if (
         !confirm(
@@ -124,7 +141,7 @@ export function PackageManager({ adminEmail }: { adminEmail: string }) {
     }
   };
 
-  const handleRestore = async (pkg: any) => {
+  const handleRestore = async (pkg: PackageWithUsage) => {
     try {
       await restorePackage(adminEmail, pkg.id);
       loadData();

@@ -52,7 +52,9 @@ export function AdminAccessCodesManager({ adminEmail }: AdminAccessCodesManagerP
   // Redemptions modal state
   const [selectedCodeForRedemptions, setSelectedCodeForRedemptions] =
     useState<AdminAccessCode | null>(null);
-  const [redemptions, setRedemptions] = useState<any[]>([]);
+  const [redemptions, setRedemptions] = useState<
+    Awaited<ReturnType<typeof getAccessCodeRedemptions>>
+  >([]);
   const [loadingRedemptions, setLoadingRedemptions] = useState(false);
 
   const loadCodes = async () => {
@@ -102,8 +104,8 @@ export function AdminAccessCodesManager({ adminEmail }: AdminAccessCodesManagerP
       setShowCreateModal(false);
       resetForm();
       await loadCodes();
-    } catch (error: any) {
-      toast.error(error.message || "Kod oluşturulamadı.");
+    } catch (error) {
+      toast.error((error instanceof Error && error.message) || "Kod oluşturulamadı.");
     } finally {
       setCreating(false);
     }
@@ -378,7 +380,7 @@ export function AdminAccessCodesManager({ adminEmail }: AdminAccessCodesManagerP
                 <span className="font-medium text-xs text-foreground block">Kod Türü:</span>
                 <select
                   value={codeType}
-                  onChange={(e) => setCodeType(e.target.value as any)}
+                  onChange={(e) => setCodeType(e.target.value as typeof codeType)}
                   className="w-full px-3 py-2 bg-surface border border-border rounded-xl text-xs text-foreground focus:outline-none focus:border-gold/50"
                 >
                   <option value="single_use">Tek Kullanımlık</option>

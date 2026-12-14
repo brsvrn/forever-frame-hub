@@ -43,7 +43,7 @@ export function InvitationPreview({
   const dateLabel = formatInviteDate(draft.date, lang) || c.dateFallback;
   const days = countdownDays(draft.date);
 
-  const radiusMap: any = {
+  const radiusMap: Record<string, string> = {
     none: "rounded-none",
     sm: "rounded-sm",
     md: "rounded-md",
@@ -52,7 +52,7 @@ export function InvitationPreview({
     "2xl": "rounded-2xl",
     full: "rounded-3xl",
   };
-  const shadowMap: any = {
+  const shadowMap: Record<string, string> = {
     none: "shadow-none",
     sm: "shadow-sm",
     md: "shadow-md",

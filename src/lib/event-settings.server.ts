@@ -1,5 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+// The event_* settings tables are not in the generated Database types yet
+// (src/integrations/supabase/types.ts); regenerate them to drop this escape hatch.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AdminClient = SupabaseClient<any>;
 
 async function assertSeeded(results: Array<{ error: { message?: string } | null }>) {

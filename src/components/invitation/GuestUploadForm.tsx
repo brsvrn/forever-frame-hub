@@ -133,8 +133,10 @@ export function GuestUploadForm({ theme, invitationId, children }: GuestUploadFo
           setSuccessMessage("");
         }, 3000);
       }
-    } catch (err: any) {
-      setErrorMessage("Beklenmeyen bir hata oluştu: " + (err?.message || "Bilinmiyor"));
+    } catch (err) {
+      setErrorMessage(
+        "Beklenmeyen bir hata oluştu: " + ((err instanceof Error && err.message) || "Bilinmiyor"),
+      );
       setUploading(false);
     }
   };

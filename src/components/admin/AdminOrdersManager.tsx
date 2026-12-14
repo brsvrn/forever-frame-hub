@@ -296,14 +296,14 @@ export function AdminOrdersManager({ adminEmail }: AdminOrdersManagerProps) {
                       <div className="flex flex-col gap-1">
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium w-fit ${
-                            order.status === "success" || (order.status as any) === "paid"
+                            order.status === "success" || (order.status as string) === "paid"
                               ? "bg-emerald-500/20 text-emerald-400"
                               : order.status === "pending"
                                 ? "bg-amber-500/20 text-amber-400"
                                 : "bg-rose-500/20 text-rose-400"
                           }`}
                         >
-                          {order.status === "success" || (order.status as any) === "paid" ? (
+                          {order.status === "success" || (order.status as string) === "paid" ? (
                             <CheckCircle2 className="w-3 h-3" />
                           ) : order.status === "pending" ? (
                             <Clock className="w-3 h-3" />
@@ -488,7 +488,7 @@ export function AdminOrdersManager({ adminEmail }: AdminOrdersManagerProps) {
                 </span>
                 <select
                   value={refundStatus}
-                  onChange={(e) => setRefundStatus(e.target.value as any)}
+                  onChange={(e) => setRefundStatus(e.target.value as typeof refundStatus)}
                   className="w-full px-3 py-2 bg-surface border border-border rounded-xl text-xs text-foreground focus:outline-none focus:border-gold/50"
                 >
                   <option value="none">İade Yok (Normal)</option>

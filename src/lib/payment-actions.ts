@@ -1,3 +1,4 @@
+import type { TablesInsert } from "@/integrations/supabase/types";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -89,7 +90,8 @@ export const initiatePayment = createServerFn({ method: "POST" })
 
       merchantOid = `FFH${Date.now()}${crypto.randomUUID().replace(/-/g, "").slice(0, 8)}`;
 
-      const insertData: Record<string, any> = {
+      // Tracking columns (analytics_*_sent, first_utm_term, ...) are newer than the generated types.
+      const insertData: TablesInsert<"transactions"> & Record<string, unknown> = {
         user_id: user.id,
         invitation_id: data.invitationId,
         amount,

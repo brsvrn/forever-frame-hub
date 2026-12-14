@@ -54,7 +54,7 @@ export async function sendMetaServerEvent(
   }
 
   const { userData, customData } = payload;
-  const formattedUserData: Record<string, any> = {};
+  const formattedUserData: Record<string, unknown> = {};
 
   if (userData.email && userData.email.trim()) {
     formattedUserData.em = [sha256(userData.email)];
@@ -84,7 +84,7 @@ export async function sendMetaServerEvent(
     formattedUserData.fbc = userData.fbc;
   }
 
-  const eventItem: Record<string, any> = {
+  const eventItem: Record<string, unknown> = {
     event_name: payload.eventName,
     event_time: payload.eventTime || Math.floor(Date.now() / 1000),
     event_id: payload.eventId,
@@ -94,7 +94,7 @@ export async function sendMetaServerEvent(
     custom_data: customData,
   };
 
-  const requestBody: Record<string, any> = {
+  const requestBody: Record<string, unknown> = {
     data: [eventItem],
   };
 

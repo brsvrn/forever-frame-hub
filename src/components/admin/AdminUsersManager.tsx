@@ -56,8 +56,8 @@ export function AdminUsersManager({ adminEmail }: AdminUsersManagerProps) {
       );
       setRoleActionUser(null);
       await loadUsers();
-    } catch (error: any) {
-      toast.error(error.message || "İşlem başarısız.");
+    } catch (error) {
+      toast.error((error instanceof Error && error.message) || "İşlem başarısız.");
     } finally {
       setActionLoading(false);
     }

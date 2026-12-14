@@ -33,7 +33,7 @@ export type InvitationDraft = {
     bride?: { familyName?: string; mother?: string; father?: string };
     groom?: { familyName?: string; mother?: string; father?: string };
   };
-  customSections: any[];
+  customSections: unknown[];
   packageId: string;
 };
 

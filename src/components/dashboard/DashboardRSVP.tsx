@@ -473,7 +473,7 @@ export function DashboardRSVP({ invitation }: { invitation: InvitationRow }) {
         </div>
         <select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as any)}
+          onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
           className="bg-surface border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-gold/50 transition-colors text-foreground outline-none"
         >
           <option value="all">Tüm Durumlar</option>

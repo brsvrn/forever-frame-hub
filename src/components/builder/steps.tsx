@@ -73,7 +73,7 @@ export function StepTheme({
   mode = "all",
   isPaid = false,
 }: PackageStepProps) {
-  const [themes, setThemes] = useState<any[]>([]);
+  const [themes, setThemes] = useState<Awaited<ReturnType<typeof getPublicThemes>>>([]);
   const [themesLoading, setThemesLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | "coastal" | "nature" | "italy" | "luxury" | "cinematic"
@@ -250,7 +250,9 @@ export function StepTheme({
                   id={id}
                   value={draft.category}
                   disabled={isPaid}
-                  onChange={(e) => update("category", e.target.value as any)}
+                  onChange={(e) =>
+                    update("category", e.target.value as InvitationDraft["category"])
+                  }
                   className="field-base min-h-11 w-full bg-transparent disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <option className="bg-background text-foreground" value="wedding">
@@ -1203,7 +1205,7 @@ export function StepPreview({
 }
 
 export function StepPremium({ draft, update, copy, lang }: StepProps) {
-  const c = (copy as any).premium;
+  const c = copy.premium;
   return (
     <div className="space-y-8">
       <StepHeader title={c.title} desc={c.desc} />

@@ -9,6 +9,7 @@ import {
 } from "@/lib/admin.api";
 import { themes as staticThemes } from "@/lib/theme-engine";
 import { Loader2, Plus, Edit2, Archive, AlertTriangle, RefreshCw, Eye } from "lucide-react";
+import type { Json, Tables } from "@/integrations/supabase/types";
 
 const DEFAULT_CONFIG = {
   font: "Inter",
@@ -27,15 +28,23 @@ const DEFAULT_CONFIG = {
   iconSet: "lucide",
 };
 
+type ThemeAdminConfig = Partial<Record<keyof typeof DEFAULT_CONFIG, string>> &
+  Record<string, unknown>;
+type ThemeWithUsage = Omit<Tables<"themes">, "config"> & {
+  config: ThemeAdminConfig | null;
+  usageCount: number;
+};
+type ThemeForm = { theme_id: string; name: string; description: string };
+
 export function ThemeManager({ adminEmail }: { adminEmail: string }) {
-  const [themes, setThemes] = useState<any[]>([]);
+  const [themes, setThemes] = useState<ThemeWithUsage[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setModalOpen] = useState(false);
-  const [editingTheme, setEditingTheme] = useState<any>(null);
+  const [editingTheme, setEditingTheme] = useState<ThemeWithUsage | null>(null);
 
   // Form State
-  const [formData, setFormData] = useState<any>({});
-  const [config, setConfig] = useState<any>({});
+  const [formData, setFormData] = useState<ThemeForm>({ theme_id: "", name: "", description: "" });
+  const [config, setConfig] = useState<ThemeAdminConfig>({});
 
   const loadData = async () => {
     setLoading(true);
@@ -43,7 +52,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
       let data = await getThemes(true);
 
       // Check if the new premium themes exist in the DB
-      const hasNewThemes = data.some((t: any) => t.theme_id === "midnight");
+      const hasNewThemes = data.some((t) => t.theme_id === "midnight");
 
       // Auto-seed missing themes and archive old ones
       if (!hasNewThemes) {
@@ -59,7 +68,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
           await createTheme(adminEmail, {
             theme_id: t.id,
             name: t.name,
-            config: { ...t, thumbnailUrl: t.image },
+            config: { ...t, thumbnailUrl: t.image } as unknown as Json,
             is_active: true,
           });
         }
@@ -69,7 +78,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
       const themesWithUsage = await Promise.all(
         data.map(async (th) => {
           const usage = await getUsageCount("theme", th.theme_id);
-          return { ...th, usageCount: usage };
+          return { ...th, usageCount: usage } as ThemeWithUsage;
         }),
       );
       setThemes(themesWithUsage);
@@ -84,7 +93,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
     loadData();
   }, []);
 
-  const handleOpenModal = (theme: any = null) => {
+  const handleOpenModal = (theme: ThemeWithUsage | null = null) => {
     if (theme) {
       setEditingTheme(theme);
       setFormData({
@@ -103,7 +112,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
 
   const handleSave = async () => {
     try {
-      const payload = { ...formData, config };
+      const payload = { ...formData, config: config as Json };
       if (editingTheme) {
         await updateTheme(adminEmail, editingTheme.id, payload);
       } else {
@@ -116,7 +125,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
     }
   };
 
-  const handleArchive = async (theme: any) => {
+  const handleArchive = async (theme: ThemeWithUsage) => {
     if (theme.usageCount > 0) {
       if (
         !confirm(
@@ -134,7 +143,7 @@ export function ThemeManager({ adminEmail }: { adminEmail: string }) {
     }
   };
 
-  const handleRestore = async (theme: any) => {
+  const handleRestore = async (theme: ThemeWithUsage) => {
     try {
       await restoreTheme(adminEmail, theme.id);
       loadData();

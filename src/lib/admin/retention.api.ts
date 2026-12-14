@@ -42,10 +42,10 @@ export async function getRetentionJobs(): Promise<AdminRetentionJob[]> {
 
   return (data || []).map((row) => ({
     id: row.id,
-    jobType: row.job_type as any,
+    jobType: row.job_type,
     invitationId: row.invitation_id,
     invitationSlug: row.invitation_id ? invSlugMap[row.invitation_id] : undefined,
-    status: row.status as any,
+    status: row.status,
     filesCount: row.files_count || 0,
     bytesFreed: Number(row.bytes_freed) || 0,
     errorMessage: row.error_message,

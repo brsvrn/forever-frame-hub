@@ -59,8 +59,8 @@ export function applyConsentToThirdParties(consent: CookieConsent) {
   if (typeof window === "undefined") return;
 
   // 1. Google Consent Mode v2
-  if (typeof (window as any).gtag === "function") {
-    (window as any).gtag("consent", "update", {
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
       analytics_storage: consent.analytics ? "granted" : "denied",
       ad_storage: consent.marketing ? "granted" : "denied",
       ad_user_data: consent.marketing ? "granted" : "denied",
@@ -69,8 +69,8 @@ export function applyConsentToThirdParties(consent: CookieConsent) {
   }
 
   // 2. Google Tag Manager dataLayer event
-  if (Array.isArray((window as any).dataLayer)) {
-    (window as any).dataLayer.push({
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
       event: "consent_update",
       consent_analytics: consent.analytics,
       consent_marketing: consent.marketing,
@@ -78,11 +78,11 @@ export function applyConsentToThirdParties(consent: CookieConsent) {
   }
 
   // 3. Meta Pixel Consent
-  if (typeof (window as any).fbq === "function") {
+  if (typeof window.fbq === "function") {
     if (consent.marketing) {
-      (window as any).fbq("consent", "grant");
+      window.fbq("consent", "grant");
     } else {
-      (window as any).fbq("consent", "revoke");
+      window.fbq("consent", "revoke");
     }
   }
 }
